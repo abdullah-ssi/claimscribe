@@ -1,0 +1,4042 @@
+{
+  "scenario": "s2_rec1_P005",
+  "audio": "dialog_0060_0126.opus",
+  "patient_id": "P005",
+  "staff_not_performed": [
+    "81002"
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "t": 0.0,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "transcribe",
+      "label": "Speech-to-text",
+      "step_kind": "agent"
+    },
+    {
+      "seq": 2,
+      "t": 0.0,
+      "kind": "agent_started",
+      "actor": "Orchestrator",
+      "agent": "Speech-to-text (Groq Whisper)",
+      "handed": {
+        "audio_file": "dialog_0060_0126.opus"
+      }
+    },
+    {
+      "seq": 3,
+      "t": 2.1,
+      "kind": "agent_finished",
+      "actor": "Orchestrator",
+      "agent": "Speech-to-text (Groq Whisper)",
+      "seconds": 2.1,
+      "returned": {
+        "words": 642,
+        "segments": 41,
+        "seconds": 240.32236
+      }
+    },
+    {
+      "seq": 4,
+      "t": 2.1,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "transcribe",
+      "wrote_to_state": [
+        "transcript"
+      ]
+    },
+    {
+      "seq": 5,
+      "t": 2.1,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "triage",
+      "label": "Orchestrator: is this a usable visit recording?",
+      "step_kind": "orchestrator"
+    },
+    {
+      "seq": 6,
+      "t": 2.1,
+      "kind": "decision_request",
+      "actor": "Orchestrator",
+      "point": "triage",
+      "question": "Is this recording a usable doctor-patient visit to document and bill?",
+      "context": {
+        "duration_seconds": 240,
+        "word_count": 642,
+        "transcript_start": "Right. Well, Kristen, good to meet you. So, tell me what brings you in today. Good day, Dr. Norudin. To be frank, I've been unusually thirsty and hungry lately. More so than I should be, I think. It's been going on for a couple of weeks now, and it's bothersome. Thirsty and hungry. A couple of weeks, you say? All right. And is this significantly different than usual? Yes, quite. I always have a good appetite, mind you, and I drink a fair amount of water with my work, but this is constant. I find myself reaching for another glass almost immediately after finishing one, and I'm still feeling peckish. It's unsettling, to be honest. I'm never full. Unsettling. Yes, well, a lot of things can cause that, of course. It could be stress changes in your diet Are you under any particular stress at the moment Stress Well the divorce has been finalized recently So there some emotional upheaval I suppose though I thought I was handling it alright Work's been steady enough, thankfully. No changes to my diet. No, same as always, really. Oatmeal for breakfast, sandwich for lunch, something simple for dinner. Nothing fancy. Right. Divorce finalized very recent. Just last month, Dr. June the 15th, to be precise. It's a relief in some ways, but also a bit lonely if I'm being honest. I'm not one for dwelling, though. I try to keep busy. It's just, this thirst and hunger is new, and it's interfering with my work to a degree. I find myself needing breaks more often. Alright, well frequent thirst and hunger can be linked to emotional stress, certainly, but we need to rule out anything else Have you noticed any changes in your well how often you urinating Now that you mention it yes I suppose I have A bit more frequent perhaps I not paid it much mind to be frank I just assumed it was the increased fluid intake Is that unusual? I apologize, I'm not terribly knowledgeable on these matters. No, no apology necessary. Increased urination with increased thirst and hunger. That's That's something we need to investigate a bit further. It could be a sign of a number of things, including diabetes. Now, I'm not saying you have diabetes, mind you. We just need to do a few tests to rule it out. Do you have any family history of diabetes? Diabetes. My mother's side, yes. My grandmother had it, I believe. She needed injections, as I recall. I wasn't terribly close to her, so I don't know the specifics. Is it serious? I apologize for all the questions, doctor. I just prefer to be prepared. It can"
+      },
+      "options": {
+        "continue": "It is a clinical conversation between a clinician and a patient; continue the pipeline.",
+        "stop": "It is not a usable visit (not clinical, not a conversation, or unintelligible); stop the run."
+      },
+      "default": "continue"
+    },
+    {
+      "seq": 7,
+      "t": 4.4,
+      "kind": "llm_call",
+      "actor": "Orchestrator",
+      "messages_sent": 2,
+      "last_message_role": "user",
+      "tools_offered": [],
+      "tool_calls_requested": [],
+      "reply": "{\"choice\": \"continue\", \"reason\": \"The recording is a clinical conversation between a physician and a patient about symptoms, history, and a diabetes workup, and the transcript is intelligible at about 642 words over 240 seconds. It is usable for documentation and billing.\", \"feedback\": null}",
+      "prompt_tokens": 1271,
+      "completion_tokens": 198,
+      "seconds": 2.2
+    },
+    {
+      "seq": 8,
+      "t": 4.4,
+      "kind": "decision_result",
+      "actor": "Orchestrator",
+      "point": "triage",
+      "choice": "continue",
+      "reason": "The recording is a clinical conversation between a physician and a patient about symptoms, history, and a diabetes workup, and the transcript is intelligible at about 642 words over 240 seconds. It is usable for documentation and billing.",
+      "feedback": null
+    },
+    {
+      "seq": 9,
+      "t": 4.4,
+      "kind": "decision",
+      "actor": "Orchestrator",
+      "point": "triage",
+      "options": [
+        "continue",
+        "stop"
+      ],
+      "choice": "continue",
+      "reason": "The recording is a clinical conversation between a physician and a patient about symptoms, history, and a diabetes workup, and the transcript is intelligible at about 642 words over 240 seconds. It is usable for documentation and billing.",
+      "decided_by": "orchestrator",
+      "at": "2026-11-30T04:05:55+00:00"
+    },
+    {
+      "seq": 10,
+      "t": 4.4,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "triage",
+      "wrote_to_state": []
+    },
+    {
+      "seq": 11,
+      "t": 4.4,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "label_speakers",
+      "label": "Speaker labeling agent",
+      "step_kind": "agent"
+    },
+    {
+      "seq": 12,
+      "t": 4.4,
+      "kind": "agent_started",
+      "actor": "Orchestrator",
+      "agent": "Speaker labeling agent",
+      "handed": {
+        "segments": 41,
+        "reviewer_feedback": null
+      }
+    },
+    {
+      "seq": 13,
+      "t": 15.4,
+      "kind": "llm_call",
+      "actor": "Speaker labeling agent",
+      "messages_sent": 2,
+      "last_message_role": "user",
+      "tools_offered": [],
+      "tool_calls_requested": [],
+      "reply": "{\"doctor_name\": \"Dr. Norudin\", \"patient_name\": \"Kristen\", \"conversation\": [{\"speaker\": \"DOCTOR\", \"text\": \"Right. Well, Kristen, good to meet you. So, tell me what brings you in today.\"}, {\"speaker\": \"PATIENT\", \"text\": \"Good day, Dr. Norudin. To be frank, I've been unusually thirsty and hungry lately. More so than I should be, I think. It's been going on for a couple of weeks now, and it's bothersome.\"}, {\"speaker\": \"DOCTOR\", \"text\": \"Thirsty and hungry. A couple of weeks, you say? All right. And is this significantly different than usual?\"}, {\"speaker\": \"PATIENT\", \"text\": \"Yes, quite. I always",
+      "prompt_tokens": 2680,
+      "completion_tokens": 3287,
+      "seconds": 11.1
+    },
+    {
+      "seq": 14,
+      "t": 15.4,
+      "kind": "agent_finished",
+      "actor": "Orchestrator",
+      "agent": "Speaker labeling agent",
+      "seconds": 11.1,
+      "returned": {
+        "doctor": "Dr. Norudin",
+        "patient": "Kristen",
+        "turns": 17
+      }
+    },
+    {
+      "seq": 15,
+      "t": 15.4,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "label_speakers",
+      "wrote_to_state": [
+        "conversation",
+        "label_feedback"
+      ]
+    },
+    {
+      "seq": 16,
+      "t": 15.4,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "label_review",
+      "label": "Orchestrator: are the speaker labels right?",
+      "step_kind": "orchestrator"
+    },
+    {
+      "seq": 17,
+      "t": 15.4,
+      "kind": "decision_request",
+      "actor": "Orchestrator",
+      "point": "label_review",
+      "question": "Check the speaker labels. A turn is mislabeled when its content clearly belongs to the other person (for example the patient asking clinical questions, or the doctor describing their own symptoms).",
+      "context": {
+        "turns": [
+          "DOCTOR: Right. Well, Kristen, good to meet you. So, tell me what brings you in today.",
+          "PATIENT: Good day, Dr. Norudin. To be frank, I've been unusually thirsty and hungry lately. More so than I should be, I think. It's been going on for a couple of weeks now, and it's bothersome.",
+          "DOCTOR: Thirsty and hungry. A couple of weeks, you say? All right. And is this significantly different than usual?",
+          "PATIENT: Yes, quite. I always have a good appetite, mind you, and I drink a fair amount of water with my work, but this is constant. I find myself reaching for another glass almost immediately after finishing one, and I'm still feeling peckish. It's unsettling, to be honest. I'm never full.",
+          "DOCTOR: Unsettling. Yes, well, a lot of things can cause that, of course. It could be stress, changes in your diet. Are you under any particular stress at the moment?",
+          "PATIENT: Stress. Well, the divorce has been finalized recently. So there's some emotional upheaval, I suppose, though I thought I was handling it alright. Work's been steady enough, thankfully. No changes to my diet. No, same as always, really. Oatmeal for breakfast, sandwich for lunch, something simple for dinner. Nothing fancy.",
+          "DOCTOR: Right. Divorce finalized very recent?",
+          "PATIENT: Just last month, June the 15th, to be precise. It's a relief in some ways, but also a bit lonely if I'm being honest. I'm not one for dwelling, though. I try to keep busy. It's just, this thirst and hunger is new, and it's interfering with my work to a degree. I find myself needing breaks more often.",
+          "DOCTOR: Alright, well frequent thirst and hunger can be linked to emotional stress, certainly, but we need to rule out anything else. Have you noticed any changes in your well, how often you urinating?",
+          "PATIENT: Now that you mention it, yes, I suppose I have. A bit more frequent, perhaps. I've not paid it much mind, to be frank. I just assumed it was the increased fluid intake. Is that unusual? I apologize, I'm not terribly knowledgeable on these matters.",
+          "DOCTOR: No, no apology necessary. Increased urination with increased thirst and hunger. That's something we need to investigate a bit further. It could be a sign of a number of things, including diabetes. Now, I'm not saying you have diabetes, mind you. We just need to do a few tests to rule it out. Do you have any family history of diabetes?",
+          "PATIENT: Diabetes. My mother's side, yes. My grandmother had it, I believe. She needed injections, as I recall. I wasn't terribly close to her, so I don't know the specifics. Is it serious? I apologize for all the questions, doctor. I just prefer to be prepared.",
+          "DOCTOR: It can be serious, yes, if left untreated, but it's also very manageable with proper care. That's why we're doing this now. I'm going to need to do a quick blood test. It checks your blood sugar levels, and I'd like to do a urine sample as well. Just standard procedure. All right?",
+          "PATIENT: Yes, of course. Whatever you deem necessary, Doctor. A blood test and a urine sample. Quite all right. Where shall I proceed? I'd like to get this sorted as quickly as possible, if you don't mind. I have a shipment arriving this afternoon.",
+          "DOCTOR: All right. The restroom is just through there. There's a collection cup in there and instructions on the counter. Just bring the sample back to me and we'll get the blood test done right here. I'll have you sit up on the exam table. Don't worry. It'll only take a few minutes. And honestly, it's likely nothing. People worry too much these days, but we always best check. All right?",
+          "PATIENT: Yes, of course. Checking is wise. Thank you, doctor. I'll be as swift as possible.",
+          "DOCTOR: Honestly, some people always jumping to conclusions. But better safe than sorry, I suppose."
+        ]
+      },
+      "options": {
+        "continue": "The labels are right, or any doubt is minor; continue.",
+        "relabel": "One or more turns are clearly mislabeled; redo the labeling. Put the specific turns and the correct speaker in feedback."
+      },
+      "default": "continue"
+    },
+    {
+      "seq": 18,
+      "t": 17.6,
+      "kind": "llm_call",
+      "actor": "Orchestrator",
+      "messages_sent": 2,
+      "last_message_role": "user",
+      "tools_offered": [],
+      "tool_calls_requested": [],
+      "reply": "{\"choice\": \"continue\", \"reason\": \"Every turn's content matches its speaker label: the doctor asks questions and gives instructions, and the patient describes symptoms, history, and logistics. No turn clearly belongs to the other speaker.\", \"feedback\": null}",
+      "prompt_tokens": 1838,
+      "completion_tokens": 409,
+      "seconds": 2.1
+    },
+    {
+      "seq": 19,
+      "t": 17.6,
+      "kind": "decision_result",
+      "actor": "Orchestrator",
+      "point": "label_review",
+      "choice": "continue",
+      "reason": "Every turn's content matches its speaker label: the doctor asks questions and gives instructions, and the patient describes symptoms, history, and logistics. No turn clearly belongs to the other speaker.",
+      "feedback": null
+    },
+    {
+      "seq": 20,
+      "t": 17.6,
+      "kind": "decision",
+      "actor": "Orchestrator",
+      "point": "label_review",
+      "options": [
+        "continue",
+        "relabel"
+      ],
+      "choice": "continue",
+      "reason": "Every turn's content matches its speaker label: the doctor asks questions and gives instructions, and the patient describes symptoms, history, and logistics. No turn clearly belongs to the other speaker.",
+      "decided_by": "orchestrator",
+      "at": "2026-11-30T04:06:08+00:00"
+    },
+    {
+      "seq": 21,
+      "t": 17.6,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "label_review",
+      "wrote_to_state": []
+    },
+    {
+      "seq": 22,
+      "t": 17.6,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "soap",
+      "label": "Clinical documentation agent (SOAP note)",
+      "step_kind": "agent"
+    },
+    {
+      "seq": 23,
+      "t": 17.6,
+      "kind": "agent_started",
+      "actor": "Orchestrator",
+      "agent": "Clinical documentation agent",
+      "handed": {
+        "conversation_turns": 17
+      }
+    },
+    {
+      "seq": 24,
+      "t": 35.0,
+      "kind": "llm_call",
+      "actor": "Clinical documentation agent",
+      "messages_sent": 2,
+      "last_message_role": "user",
+      "tools_offered": [],
+      "tool_calls_requested": [],
+      "reply": "{\n  \"patient\": {\n    \"name\": \"Kristen\",\n    \"age\": null,\n    \"sex\": null\n  },\n  \"clinician\": {\n    \"name\": \"Dr. Norudin\"\n  },\n  \"subjective\": {\n    \"chief_complaint\": \"Increased thirst and hunger for approximately 2 weeks.\",\n    \"history_of_present_illness\": \"Patient reports approximately 2 weeks of constant thirst (polydipsia) and hunger (polyphagia) that the patient describes as more than usual. Patient reaches for another glass of water shortly after finishing one, remains hungry after meals, and feels she is never full. Patient reports this is a change from baseline, as the patient normall",
+      "prompt_tokens": 6391,
+      "completion_tokens": 4115,
+      "seconds": 17.4
+    },
+    {
+      "seq": 25,
+      "t": 45.3,
+      "kind": "llm_call",
+      "actor": "Clinical documentation agent",
+      "messages_sent": 2,
+      "last_message_role": "user",
+      "tools_offered": [],
+      "tool_calls_requested": [],
+      "reply": "{\n  \"patient\": {\n    \"name\": \"Kristen\",\n    \"age\": null,\n    \"sex\": null\n  },\n  \"clinician\": {\n    \"name\": \"Dr. Norudin\"\n  },\n  \"subjective\": {\n    \"chief_complaint\": \"Increased thirst and hunger for approximately 2 weeks.\",\n    \"history_of_present_illness\": \"Patient reports approximately 2 weeks of constant thirst (polydipsia) and hunger (polyphagia) that the patient describes as more than usual. Patient reaches for another glass of water shortly after finishing one, remains hungry after meals, and feels the patient is never full. Patient reports this is a change from baseline, as the patient",
+      "prompt_tokens": 8851,
+      "completion_tokens": 3129,
+      "seconds": 10.3
+    },
+    {
+      "seq": 26,
+      "t": 45.3,
+      "kind": "agent_finished",
+      "actor": "Orchestrator",
+      "agent": "Clinical documentation agent",
+      "seconds": 27.7,
+      "returned": {
+        "chief_complaint": "Increased thirst and hunger for approximately 2 weeks.",
+        "tests": [
+          [
+            "Blood glucose test (quick blood test checking blood sugar levels)",
+            "in_office",
+            "performed"
+          ],
+          [
+            "Urine sample",
+            null,
+            "ordered"
+          ]
+        ],
+        "needs_review": 0
+      }
+    },
+    {
+      "seq": 27,
+      "t": 45.3,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "soap",
+      "wrote_to_state": [
+        "soap_note"
+      ]
+    },
+    {
+      "seq": 28,
+      "t": 45.3,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "coding",
+      "label": "Medical coding agent (ICD-10 and CPT)",
+      "step_kind": "agent"
+    },
+    {
+      "seq": 29,
+      "t": 45.3,
+      "kind": "agent_started",
+      "actor": "Orchestrator",
+      "agent": "Medical coding agent",
+      "handed": {
+        "soap_note": "full SOAP note"
+      }
+    },
+    {
+      "seq": 30,
+      "t": 55.9,
+      "kind": "llm_call",
+      "actor": "Medical coding agent",
+      "messages_sent": 2,
+      "last_message_role": "user",
+      "tools_offered": [
+        "lookup_icd10",
+        "search_icd10",
+        "lookup_cpt",
+        "search_cpt"
+      ],
+      "tool_calls_requested": [
+        {
+          "tool": "lookup_icd10",
+          "arguments": "{\"code\": \"R63.1\"}"
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": "{\"code\": \"R63.2\"}"
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": "{\"code\": \"R35.0\"}"
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": "{\"code\": \"R35.8\"}"
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": "{\"code\": \"Z83.3\"}"
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": "{\"code\": \"Z63.5\"}"
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": "{\"code\": \"E11.9\"}"
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": "{\"code\": \"99213\"}"
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": "{\"code\": \"99203\"}"
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": "{\"code\": \"82962\"}"
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": "{\"code\": \"36416\"}"
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": "{\"code\": \"81002\"}"
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": "{\"code\": \"81003\"}"
+        }
+      ],
+      "reply": "",
+      "prompt_tokens": 5589,
+      "completion_tokens": 2460,
+      "seconds": 10.6
+    },
+    {
+      "seq": 31,
+      "t": 58.4,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_icd10",
+      "arguments": {
+        "code": "R63.1"
+      },
+      "result": {
+        "code": "R63.1",
+        "valid": true,
+        "billable": true,
+        "official_description": "Polydipsia"
+      }
+    },
+    {
+      "seq": 32,
+      "t": 60.1,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_icd10",
+      "arguments": {
+        "code": "R63.2"
+      },
+      "result": {
+        "code": "R63.2",
+        "valid": true,
+        "billable": true,
+        "official_description": "Polyphagia"
+      }
+    },
+    {
+      "seq": 33,
+      "t": 61.7,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_icd10",
+      "arguments": {
+        "code": "R35.0"
+      },
+      "result": {
+        "code": "R35.0",
+        "valid": true,
+        "billable": true,
+        "official_description": "Frequency of micturition"
+      }
+    },
+    {
+      "seq": 34,
+      "t": 63.2,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_icd10",
+      "arguments": {
+        "code": "R35.8"
+      },
+      "result": {
+        "code": "R35.8",
+        "valid": false,
+        "billable": false,
+        "reason": "This is a category, not a billable code. Choose one of the more specific codes.",
+        "more_specific_codes": [
+          {
+            "code": "R35.81",
+            "description": "Nocturnal polyuria"
+          },
+          {
+            "code": "R35.89",
+            "description": "Other polyuria"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 35,
+      "t": 64.8,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_icd10",
+      "arguments": {
+        "code": "Z83.3"
+      },
+      "result": {
+        "code": "Z83.3",
+        "valid": true,
+        "billable": true,
+        "official_description": "Family history of diabetes mellitus"
+      }
+    },
+    {
+      "seq": 36,
+      "t": 66.4,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_icd10",
+      "arguments": {
+        "code": "Z63.5"
+      },
+      "result": {
+        "code": "Z63.5",
+        "valid": true,
+        "billable": true,
+        "official_description": "Disruption of family by separation and divorce"
+      }
+    },
+    {
+      "seq": 37,
+      "t": 67.9,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_icd10",
+      "arguments": {
+        "code": "E11.9"
+      },
+      "result": {
+        "code": "E11.9",
+        "valid": true,
+        "billable": true,
+        "official_description": "Type 2 diabetes mellitus without complications"
+      }
+    },
+    {
+      "seq": 38,
+      "t": 67.9,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_cpt",
+      "arguments": {
+        "code": "99213"
+      },
+      "result": {
+        "code": "99213",
+        "found": true,
+        "official_description": "Established patient office/outpatient visit, low medical decision making (or 20+ minutes total time)",
+        "category": "Office visit - established patient"
+      }
+    },
+    {
+      "seq": 39,
+      "t": 67.9,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_cpt",
+      "arguments": {
+        "code": "99203"
+      },
+      "result": {
+        "code": "99203",
+        "found": true,
+        "official_description": "New patient office/outpatient visit, low medical decision making (or 30+ minutes total time)",
+        "category": "Office visit - new patient"
+      }
+    },
+    {
+      "seq": 40,
+      "t": 67.9,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_cpt",
+      "arguments": {
+        "code": "82962"
+      },
+      "result": {
+        "code": "82962",
+        "found": true,
+        "official_description": "Glucose, blood, by glucose monitoring device (glucometer, point-of-care fingerstick)",
+        "category": "Laboratory - chemistry"
+      }
+    },
+    {
+      "seq": 41,
+      "t": 67.9,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_cpt",
+      "arguments": {
+        "code": "36416"
+      },
+      "result": {
+        "code": "36416",
+        "found": true,
+        "official_description": "Collection of capillary blood specimen (finger, heel, or ear stick)",
+        "category": "Specimen collection"
+      }
+    },
+    {
+      "seq": 42,
+      "t": 67.9,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_cpt",
+      "arguments": {
+        "code": "81002"
+      },
+      "result": {
+        "code": "81002",
+        "found": true,
+        "official_description": "Urinalysis by dipstick or tablet reagent, non-automated, without microscopy (in-office dipstick)",
+        "category": "Laboratory - urinalysis"
+      }
+    },
+    {
+      "seq": 43,
+      "t": 67.9,
+      "kind": "tool_call",
+      "actor": "Medical coding agent",
+      "tool": "lookup_cpt",
+      "arguments": {
+        "code": "81003"
+      },
+      "result": {
+        "code": "81003",
+        "found": true,
+        "official_description": "Urinalysis by dipstick or tablet reagent, automated, without microscopy",
+        "category": "Laboratory - urinalysis"
+      }
+    },
+    {
+      "seq": 44,
+      "t": 87.2,
+      "kind": "llm_call",
+      "actor": "Medical coding agent",
+      "messages_sent": 16,
+      "last_message_role": "tool",
+      "tools_offered": [
+        "lookup_icd10",
+        "search_icd10",
+        "lookup_cpt",
+        "search_cpt"
+      ],
+      "tool_calls_requested": [],
+      "reply": "{\"initial_candidates\":[{\"code\":\"R63.1\",\"system\":\"ICD-10-CM\",\"intended_meaning\":\"Polydipsia (increased thirst)\"},{\"code\":\"R63.2\",\"system\":\"ICD-10-CM\",\"intended_meaning\":\"Polyphagia (increased hunger)\"},{\"code\":\"R35.0\",\"system\":\"ICD-10-CM\",\"intended_meaning\":\"Increased urinary frequency (polyuria symptom)\"},{\"code\":\"R35.8\",\"system\":\"ICD-10-CM\",\"intended_meaning\":\"Other polyuria (intended as the polyuria code)\"},{\"code\":\"Z83.3\",\"system\":\"ICD-10-CM\",\"intended_meaning\":\"Family history of diabetes mellitus (maternal grandmother)\"},{\"code\":\"Z63.5\",\"system\":\"ICD-10-CM\",\"intended_meaning\":\"Disruption o",
+      "prompt_tokens": 7378,
+      "completion_tokens": 4798,
+      "seconds": 19.3
+    },
+    {
+      "seq": 45,
+      "t": 87.2,
+      "kind": "agent_finished",
+      "actor": "Orchestrator",
+      "agent": "Medical coding agent",
+      "seconds": 41.9,
+      "returned": {
+        "icd10": [
+          "R63.1",
+          "R63.2",
+          "R35.0",
+          "Z83.3",
+          "Z63.5"
+        ],
+        "cpt": [
+          "99213 (performed)",
+          "82962 (performed)",
+          "36416 (performed)",
+          "81002 (ordered)"
+        ],
+        "rejected": [
+          "R35.8",
+          "E11.9",
+          "99203",
+          "81003"
+        ],
+        "needs_review": 7
+      }
+    },
+    {
+      "seq": 46,
+      "t": 87.2,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "coding",
+      "wrote_to_state": [
+        "codes"
+      ]
+    },
+    {
+      "seq": 47,
+      "t": 87.2,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "code_review",
+      "label": "Orchestrator: do the coding flags need a person?",
+      "step_kind": "orchestrator"
+    },
+    {
+      "seq": 48,
+      "t": 87.2,
+      "kind": "decision_request",
+      "actor": "Orchestrator",
+      "point": "code_review",
+      "question": "The coding agent flagged items for review. Decide whether a person must review the codes before the insurance check and claim, or whether staff can review the flags later.",
+      "context": {
+        "flags": [
+          {
+            "code": "99213",
+            "issue": "Patient age, sex, and whether the patient was seen by this clinician or group in the past 3 years are not documented. Established status (99213) was assumed from the change-from-baseline history. Confirm against the chart; if new, the code would change to 99203 and the MDM would need to be recalculated."
+          },
+          {
+            "code": "82962",
+            "issue": "Blood glucose test method is not specified (fingerstick vs. venous draw). Point-of-care glucometer code was chosen because the test was described as an in-office quick test. Confirm the method. If a venous draw was sent to an external lab, use 82947 with 36415 instead."
+          },
+          {
+            "code": "36416",
+            "issue": "Capillary collection was inferred from the in-office quick test and is not explicitly documented. Confirm the fingerstick method before billing."
+          },
+          {
+            "code": "81002",
+            "issue": "Urine test type and setting are not specified (setting null). Non-automated in-office dipstick was chosen as most likely. Confirm the test type and whether analysis is performed in-office or by an external lab. If external and automated, use 81003."
+          },
+          {
+            "code": "R35.0",
+            "issue": "Onset and timing of increased urinary frequency are not documented. Confirm laterality and specificity are not needed. R35.0 is used for documented increased frequency, not nocturnal or other polyuria."
+          },
+          {
+            "code": "Z63.5",
+            "issue": "Divorce is documented as a social factor. Stress is not coded as a diagnosis because the physician described it only as a possible contributor. A mood or safety screen is not documented; confirm whether any stress-related diagnosis should be added after evaluation."
+          },
+          {
+            "code": null,
+            "issue": "Blood glucose and urinalysis results are not documented. The claim may need updating after results are available. Follow-up plan, return precautions, and the physical exam/vitals are missing. Diabetes-related review of systems is incomplete."
+          }
+        ],
+        "icd10_codes": [
+          {
+            "code": "R63.1",
+            "description": "Polydipsia",
+            "primary": true
+          },
+          {
+            "code": "R63.2",
+            "description": "Polyphagia",
+            "primary": false
+          },
+          {
+            "code": "R35.0",
+            "description": "Frequency of micturition",
+            "primary": false
+          },
+          {
+            "code": "Z83.3",
+            "description": "Family history of diabetes mellitus",
+            "primary": false
+          },
+          {
+            "code": "Z63.5",
+            "description": "Disruption of family by separation and divorce",
+            "primary": false
+          }
+        ],
+        "cpt_codes": [
+          {
+            "code": "99213",
+            "description": "Established patient office/outpatient visit, low medical decision making (or 20+ minutes total time)",
+            "status": "performed"
+          },
+          {
+            "code": "82962",
+            "description": "Glucose, blood, by glucose monitoring device (glucometer, point-of-care fingerstick)",
+            "status": "performed"
+          },
+          {
+            "code": "36416",
+            "description": "Collection of capillary blood specimen (finger, heel, or ear stick)",
+            "status": "performed"
+          },
+          {
+            "code": "81002",
+            "description": "Urinalysis by dipstick or tablet reagent, non-automated, without microscopy (in-office dipstick)",
+            "status": "ordered"
+          }
+        ]
+      },
+      "options": {
+        "continue": "The flags are routine confirmations that do not change the main codes; continue.",
+        "pause": "A flag could change a billed code or the visit level; pause for a person to approve the codes."
+      },
+      "default": "continue"
+    },
+    {
+      "seq": 49,
+      "t": 88.8,
+      "kind": "llm_call",
+      "actor": "Orchestrator",
+      "messages_sent": 2,
+      "last_message_role": "user",
+      "tools_offered": [],
+      "tool_calls_requested": [],
+      "reply": "{\"choice\": \"pause\", \"reason\": \"Several flags could change billed codes or the visit level: 99213 would become 99203 if the patient is new, and the glucose and urinalysis codes (82962/36416/81002) depend on unconfirmed collection and testing methods. A person needs to confirm these before the insurance check and claim.\", \"feedback\": null}",
+      "prompt_tokens": 1579,
+      "completion_tokens": 181,
+      "seconds": 1.6
+    },
+    {
+      "seq": 50,
+      "t": 88.8,
+      "kind": "decision_result",
+      "actor": "Orchestrator",
+      "point": "code_review",
+      "choice": "pause",
+      "reason": "Several flags could change billed codes or the visit level: 99213 would become 99203 if the patient is new, and the glucose and urinalysis codes (82962/36416/81002) depend on unconfirmed collection and testing methods. A person needs to confirm these before the insurance check and claim.",
+      "feedback": null
+    },
+    {
+      "seq": 51,
+      "t": 88.8,
+      "kind": "decision",
+      "actor": "Orchestrator",
+      "point": "code_review",
+      "options": [
+        "continue",
+        "pause"
+      ],
+      "choice": "pause",
+      "reason": "Several flags could change billed codes or the visit level: 99213 would become 99203 if the patient is new, and the glucose and urinalysis codes (82962/36416/81002) depend on unconfirmed collection and testing methods. A person needs to confirm these before the insurance check and claim.",
+      "decided_by": "orchestrator",
+      "at": "2026-11-30T04:07:19+00:00"
+    },
+    {
+      "seq": 52,
+      "t": 88.8,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "code_review",
+      "wrote_to_state": [
+        "pause"
+      ]
+    },
+    {
+      "seq": 53,
+      "t": 88.8,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "pause",
+      "label": "Waiting for staff",
+      "step_kind": "orchestrator"
+    },
+    {
+      "seq": 54,
+      "t": 88.8,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "pause",
+      "wrote_to_state": [
+        "status"
+      ]
+    },
+    {
+      "seq": 55,
+      "t": 88.8,
+      "kind": "pause",
+      "actor": "Orchestrator",
+      "pause_kind": "code_review",
+      "question": "Review the coding flags. Approve the codes to continue to insurance and billing, or stop the run.",
+      "items": [
+        {
+          "code": "99213",
+          "issue": "Patient age, sex, and whether the patient was seen by this clinician or group in the past 3 years are not documented. Established status (99213) was assumed from the change-from-baseline history. Confirm against the chart; if new, the code would change to 99203 and the MDM would need to be recalculated."
+        },
+        {
+          "code": "82962",
+          "issue": "Blood glucose test method is not specified (fingerstick vs. venous draw). Point-of-care glucometer code was chosen because the test was described as an in-office quick test. Confirm the method. If a venous draw was sent to an external lab, use 82947 with 36415 instead."
+        },
+        {
+          "code": "36416",
+          "issue": "Capillary collection was inferred from the in-office quick test and is not explicitly documented. Confirm the fingerstick method before billing."
+        },
+        {
+          "code": "81002",
+          "issue": "Urine test type and setting are not specified (setting null). Non-automated in-office dipstick was chosen as most likely. Confirm the test type and whether analysis is performed in-office or by an external lab. If external and automated, use 81003."
+        },
+        {
+          "code": "R35.0",
+          "issue": "Onset and timing of increased urinary frequency are not documented. Confirm laterality and specificity are not needed. R35.0 is used for documented increased frequency, not nocturnal or other polyuria."
+        },
+        {
+          "code": "Z63.5",
+          "issue": "Divorce is documented as a social factor. Stress is not coded as a diagnosis because the physician described it only as a possible contributor. A mood or safety screen is not documented; confirm whether any stress-related diagnosis should be added after evaluation."
+        },
+        {
+          "code": null,
+          "issue": "Blood glucose and urinalysis results are not documented. The claim may need updating after results are available. Follow-up plan, return precautions, and the physical exam/vitals are missing. Diabetes-related review of systems is incomplete."
+        }
+      ]
+    },
+    {
+      "seq": 56,
+      "t": 88.8,
+      "kind": "staff_answer",
+      "actor": "Orchestrator",
+      "answer": {
+        "approve": true,
+        "note": "Reviewed the flags; codes approved for billing."
+      }
+    },
+    {
+      "seq": 57,
+      "t": 88.8,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "apply_code_review",
+      "label": "Staff code review",
+      "step_kind": "person"
+    },
+    {
+      "seq": 58,
+      "t": 88.8,
+      "kind": "decision",
+      "actor": "Orchestrator",
+      "point": "code_review_answer",
+      "options": [
+        "approve",
+        "stop"
+      ],
+      "choice": "approve",
+      "reason": "Staff approved the codes. Note: Reviewed the flags; codes approved for billing.",
+      "decided_by": "person",
+      "at": "2026-11-30T04:07:19+00:00"
+    },
+    {
+      "seq": 59,
+      "t": 88.8,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "apply_code_review",
+      "wrote_to_state": []
+    },
+    {
+      "seq": 60,
+      "t": 88.8,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "insurance",
+      "label": "Insurance verification agent",
+      "step_kind": "agent"
+    },
+    {
+      "seq": 61,
+      "t": 88.8,
+      "kind": "agent_started",
+      "actor": "Orchestrator",
+      "agent": "Insurance verification agent",
+      "handed": {
+        "patient_id": "P005",
+        "icd10": [
+          "R63.1",
+          "R63.2",
+          "R35.0",
+          "Z83.3",
+          "Z63.5"
+        ],
+        "cpt": [
+          "99213 (performed)",
+          "82962 (performed)",
+          "36416 (performed)",
+          "81002 (ordered)"
+        ],
+        "rejected": [
+          "R35.8",
+          "E11.9",
+          "99203",
+          "81003"
+        ],
+        "needs_review": 7
+      }
+    },
+    {
+      "seq": 62,
+      "t": 89.8,
+      "kind": "llm_call",
+      "actor": "Insurance verification agent",
+      "messages_sent": 2,
+      "last_message_role": "user",
+      "tools_offered": [
+        "get_patient_coverages",
+        "verify_member",
+        "check_eligibility",
+        "check_service_coverage",
+        "estimate_patient_cost"
+      ],
+      "tool_calls_requested": [
+        {
+          "tool": "get_patient_coverages",
+          "arguments": "{\"patient_id\": \"P005\"}"
+        }
+      ],
+      "reply": "",
+      "prompt_tokens": 3928,
+      "completion_tokens": 78,
+      "seconds": 1.1
+    },
+    {
+      "seq": 63,
+      "t": 89.8,
+      "kind": "tool_call",
+      "actor": "Insurance verification agent",
+      "tool": "get_patient_coverages",
+      "arguments": {
+        "patient_id": "P005"
+      },
+      "result": {
+        "found": true,
+        "patient": {
+          "patient_id": "P005",
+          "mrn": "MRN-101779",
+          "first_name": "Sofia",
+          "last_name": "Marchetti",
+          "dob": "2001-01-30",
+          "sex": "F",
+          "address_line": "9 Willow Way",
+          "city": "Sherman",
+          "state": "IL",
+          "zip": "62684",
+          "phone": "217-555-0105",
+          "email": "sofia.marchetti@example.com"
+        },
+        "coverages": [
+          {
+            "coverage_id": "C005",
+            "priority": "primary",
+            "status": "active",
+            "member_id": "PHP655201847",
+            "group_number": "GRP-58210",
+            "relationship_to_subscriber": "child",
+            "subscriber_name": "Paolo Marchetti",
+            "payer_name": "Pinnacle Health Plans",
+            "plan_name": "Pinnacle Essential PPO",
+            "plan_type": "PPO"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 64,
+      "t": 91.2,
+      "kind": "llm_call",
+      "actor": "Insurance verification agent",
+      "messages_sent": 4,
+      "last_message_role": "tool",
+      "tools_offered": [
+        "get_patient_coverages",
+        "verify_member",
+        "check_eligibility",
+        "check_service_coverage",
+        "estimate_patient_cost"
+      ],
+      "tool_calls_requested": [
+        {
+          "tool": "verify_member",
+          "arguments": "{\"member_id\": \"PHP655201847\", \"first_name\": \"Sofia\", \"last_name\": \"Marchetti\", \"dob\": \"2001-01-30\"}"
+        },
+        {
+          "tool": "check_eligibility",
+          "arguments": "{\"coverage_id\": \"C005\", \"date_of_service\": \"2026-11-30\"}"
+        }
+      ],
+      "reply": "",
+      "prompt_tokens": 4279,
+      "completion_tokens": 217,
+      "seconds": 1.4
+    },
+    {
+      "seq": 65,
+      "t": 91.2,
+      "kind": "tool_call",
+      "actor": "Insurance verification agent",
+      "tool": "verify_member",
+      "arguments": {
+        "member_id": "PHP655201847",
+        "first_name": "Sofia",
+        "last_name": "Marchetti",
+        "dob": "2001-01-30"
+      },
+      "result": {
+        "member_found": true,
+        "coverage_id": "C005",
+        "identity_verified": true,
+        "field_matches": {
+          "first_name": true,
+          "last_name": true,
+          "dob": true
+        },
+        "mismatched_fields": []
+      }
+    },
+    {
+      "seq": 66,
+      "t": 91.2,
+      "kind": "tool_call",
+      "actor": "Insurance verification agent",
+      "tool": "check_eligibility",
+      "arguments": {
+        "coverage_id": "C005",
+        "date_of_service": "2026-11-30"
+      },
+      "result": {
+        "coverage_id": "C005",
+        "date_of_service": "2026-11-30",
+        "active": true,
+        "status_detail": "Coverage active on the date of service",
+        "payer": {
+          "name": "Pinnacle Health Plans",
+          "payer_id": "PHP",
+          "type": "commercial",
+          "phone": "1-800-555-0190"
+        },
+        "plan": {
+          "plan_id": "PHP-PPO-ESS",
+          "name": "Pinnacle Essential PPO",
+          "type": "PPO",
+          "network": "Pinnacle Core"
+        },
+        "member_id": "PHP655201847",
+        "group_number": "GRP-58210",
+        "priority": "primary",
+        "relationship_to_subscriber": "child",
+        "subscriber": {
+          "name": "Paolo Marchetti",
+          "dob": "1965-04-11"
+        },
+        "effective_date": "2021-01-01",
+        "termination_date": null,
+        "network": {
+          "billing_provider": {
+            "name": "Riverside Family Medicine",
+            "npi": "1720394851",
+            "in_network": true
+          },
+          "rendering_provider": {
+            "name": "Morgan Ellis, MD",
+            "npi": "1093847568",
+            "in_network": true
+          },
+          "in_network": true
+        },
+        "out_of_network_benefits": true,
+        "referral_required": false,
+        "primary_care_provider": {
+          "name": "Morgan Ellis, MD",
+          "npi": "1093847568"
+        },
+        "benefits": {
+          "plan_year_start": "2026-01-01",
+          "in_network": {
+            "deductible": 3500.0,
+            "deductible_met": 600.0,
+            "deductible_remaining": 2900.0,
+            "out_of_pocket_max": 9000.0,
+            "out_of_pocket_met": 600.0,
+            "out_of_pocket_remaining": 8400.0,
+            "coinsurance": 0.3,
+            "copay_primary_care": 40.0,
+            "copay_specialist": 80.0
+          },
+          "out_of_network": {
+            "deductible": 7000.0,
+            "deductible_met": 0.0,
+            "deductible_remaining": 7000.0,
+            "out_of_pocket_max": 18000.0,
+            "out_of_pocket_met": 0.0,
+            "out_of_pocket_remaining": 18000.0,
+            "coinsurance": 0.5
+          }
+        }
+      }
+    },
+    {
+      "seq": 67,
+      "t": 94.4,
+      "kind": "llm_call",
+      "actor": "Insurance verification agent",
+      "messages_sent": 7,
+      "last_message_role": "tool",
+      "tools_offered": [
+        "get_patient_coverages",
+        "verify_member",
+        "check_eligibility",
+        "check_service_coverage",
+        "estimate_patient_cost"
+      ],
+      "tool_calls_requested": [
+        {
+          "tool": "check_service_coverage",
+          "arguments": "{\"coverage_id\": \"C005\", \"cpt_code\": \"99213\", \"icd10_codes\": [\"R63.1\", \"R63.2\", \"R35.0\", \"Z83.3\", \"Z63.5\"], \"date_of_service\": \"2026-11-30\"}"
+        },
+        {
+          "tool": "check_service_coverage",
+          "arguments": "{\"coverage_id\": \"C005\", \"cpt_code\": \"82962\", \"icd10_codes\": [\"R63.1\", \"R63.2\", \"R35.0\"], \"date_of_service\": \"2026-11-30\"}"
+        },
+        {
+          "tool": "check_service_coverage",
+          "arguments": "{\"coverage_id\": \"C005\", \"cpt_code\": \"36416\", \"icd10_codes\": [\"R63.1\", \"R63.2\", \"R35.0\"], \"date_of_service\": \"2026-11-30\"}"
+        },
+        {
+          "tool": "check_service_coverage",
+          "arguments": "{\"coverage_id\": \"C005\", \"cpt_code\": \"81002\", \"icd10_codes\": [\"R35.0\", \"R63.1\", \"R63.2\"], \"date_of_service\": \"2026-11-30\"}"
+        }
+      ],
+      "reply": "Identity is verified, coverage is active, and the clinic and rendering provider are in network. Next I'll check each service against the plan.",
+      "prompt_tokens": 5324,
+      "completion_tokens": 782,
+      "seconds": 3.1
+    },
+    {
+      "seq": 68,
+      "t": 94.4,
+      "kind": "tool_call",
+      "actor": "Insurance verification agent",
+      "tool": "check_service_coverage",
+      "arguments": {
+        "coverage_id": "C005",
+        "cpt_code": "99213",
+        "icd10_codes": [
+          "R63.1",
+          "R63.2",
+          "R35.0",
+          "Z83.3",
+          "Z63.5"
+        ],
+        "date_of_service": "2026-11-30"
+      },
+      "result": {
+        "cpt_code": "99213",
+        "description": "Established patient office/outpatient visit, low medical decision making (or 20+ minutes total time)",
+        "category": "Office visit - established patient",
+        "decision": "covered",
+        "covered": true,
+        "reasons": [],
+        "rule_applied": "category rule (Office visit%)",
+        "rule_notes": "Primary care office visit: flat copay, deductible waived",
+        "network_status": "in_network",
+        "prior_auth_required": false,
+        "prior_auth": null,
+        "medical_necessity": {
+          "met": true,
+          "policy": null,
+          "detail": "No diagnosis restriction for this code"
+        },
+        "cost_sharing": {
+          "copay": 40.0,
+          "coinsurance": 0.3,
+          "deductible_applies": false,
+          "frequency_limit": null
+        },
+        "charge": 150.0,
+        "allowed_amount": 82.5
+      }
+    },
+    {
+      "seq": 69,
+      "t": 94.4,
+      "kind": "tool_call",
+      "actor": "Insurance verification agent",
+      "tool": "check_service_coverage",
+      "arguments": {
+        "coverage_id": "C005",
+        "cpt_code": "82962",
+        "icd10_codes": [
+          "R63.1",
+          "R63.2",
+          "R35.0"
+        ],
+        "date_of_service": "2026-11-30"
+      },
+      "result": {
+        "cpt_code": "82962",
+        "description": "Glucose, blood, by glucose monitoring device (glucometer, point-of-care fingerstick)",
+        "category": "Laboratory - chemistry",
+        "decision": "not_covered",
+        "covered": false,
+        "reasons": [
+          "Point-of-care testing excluded; send specimen to a network reference lab"
+        ],
+        "rule_applied": "code rule (82962)",
+        "rule_notes": "Point-of-care testing excluded; send specimen to a network reference lab",
+        "network_status": "in_network",
+        "prior_auth_required": false,
+        "prior_auth": null,
+        "medical_necessity": {
+          "met": true,
+          "policy": "Blood glucose and HbA1c testing",
+          "supporting_icd10": [
+            "R63.1",
+            "R63.2",
+            "R35.0"
+          ],
+          "accepted_icd10_prefixes": [
+            "E08",
+            "E09",
+            "E10",
+            "E11",
+            "E13",
+            "O24",
+            "R35",
+            "R63.1",
+            "R63.2",
+            "R63.4",
+            "R63.5",
+            "R73",
+            "Z13.1",
+            "Z79.4",
+            "Z83.3"
+          ],
+          "detail": "Supported by linked diagnosis"
+        },
+        "cost_sharing": {
+          "copay": null,
+          "coinsurance": 0.3,
+          "deductible_applies": true,
+          "frequency_limit": null
+        },
+        "charge": 18.0,
+        "allowed_amount": 9.9
+      }
+    },
+    {
+      "seq": 70,
+      "t": 94.4,
+      "kind": "tool_call",
+      "actor": "Insurance verification agent",
+      "tool": "check_service_coverage",
+      "arguments": {
+        "coverage_id": "C005",
+        "cpt_code": "36416",
+        "icd10_codes": [
+          "R63.1",
+          "R63.2",
+          "R35.0"
+        ],
+        "date_of_service": "2026-11-30"
+      },
+      "result": {
+        "cpt_code": "36416",
+        "description": "Collection of capillary blood specimen (finger, heel, or ear stick)",
+        "category": "Specimen collection",
+        "decision": "covered",
+        "covered": true,
+        "reasons": [],
+        "rule_applied": "category rule (Specimen collection)",
+        "rule_notes": "Specimen collection: deductible, then coinsurance",
+        "network_status": "in_network",
+        "prior_auth_required": false,
+        "prior_auth": null,
+        "medical_necessity": {
+          "met": true,
+          "policy": null,
+          "detail": "No diagnosis restriction for this code"
+        },
+        "cost_sharing": {
+          "copay": null,
+          "coinsurance": 0.3,
+          "deductible_applies": true,
+          "frequency_limit": null
+        },
+        "charge": 12.0,
+        "allowed_amount": 6.6
+      }
+    },
+    {
+      "seq": 71,
+      "t": 94.4,
+      "kind": "tool_call",
+      "actor": "Insurance verification agent",
+      "tool": "check_service_coverage",
+      "arguments": {
+        "coverage_id": "C005",
+        "cpt_code": "81002",
+        "icd10_codes": [
+          "R35.0",
+          "R63.1",
+          "R63.2"
+        ],
+        "date_of_service": "2026-11-30"
+      },
+      "result": {
+        "cpt_code": "81002",
+        "description": "Urinalysis by dipstick or tablet reagent, non-automated, without microscopy (in-office dipstick)",
+        "category": "Laboratory - urinalysis",
+        "decision": "not_covered",
+        "covered": false,
+        "reasons": [
+          "Point-of-care testing excluded; send specimen to a network reference lab"
+        ],
+        "rule_applied": "code rule (81002)",
+        "rule_notes": "Point-of-care testing excluded; send specimen to a network reference lab",
+        "network_status": "in_network",
+        "prior_auth_required": false,
+        "prior_auth": null,
+        "medical_necessity": {
+          "met": true,
+          "policy": "Urinalysis",
+          "supporting_icd10": [
+            "R35.0",
+            "R63.1"
+          ],
+          "accepted_icd10_prefixes": [
+            "E08",
+            "E09",
+            "E10",
+            "E11",
+            "E13",
+            "N",
+            "O",
+            "R10",
+            "R30",
+            "R31",
+            "R35",
+            "R39",
+            "R50",
+            "R63.1",
+            "R82"
+          ],
+          "detail": "Supported by linked diagnosis"
+        },
+        "cost_sharing": {
+          "copay": null,
+          "coinsurance": 0.3,
+          "deductible_applies": true,
+          "frequency_limit": null
+        },
+        "charge": 14.0,
+        "allowed_amount": 7.7
+      }
+    },
+    {
+      "seq": 72,
+      "t": 95.9,
+      "kind": "llm_call",
+      "actor": "Insurance verification agent",
+      "messages_sent": 12,
+      "last_message_role": "tool",
+      "tools_offered": [
+        "get_patient_coverages",
+        "verify_member",
+        "check_eligibility",
+        "check_service_coverage",
+        "estimate_patient_cost"
+      ],
+      "tool_calls_requested": [
+        {
+          "tool": "estimate_patient_cost",
+          "arguments": "{\"coverage_id\": \"C005\", \"date_of_service\": \"2026-11-30\", \"services\": [{\"cpt_code\": \"99213\", \"icd10_codes\": [\"R63.1\", \"R63.2\", \"R35.0\", \"Z83.3\", \"Z63.5\"]}, {\"cpt_code\": \"82962\", \"icd10_codes\": [\"R63.1\", \"R63.2\", \"R35.0\"]}, {\"cpt_code\": \"36416\", \"icd10_codes\": [\"R63.1\", \"R63.2\", \"R35.0\"]}, {\"cpt_code\": \"81002\", \"icd10_codes\": [\"R35.0\", \"R63.1\", \"R63.2\"]}]}"
+        }
+      ],
+      "reply": "",
+      "prompt_tokens": 7496,
+      "completion_tokens": 270,
+      "seconds": 1.6
+    },
+    {
+      "seq": 73,
+      "t": 95.9,
+      "kind": "tool_call",
+      "actor": "Insurance verification agent",
+      "tool": "estimate_patient_cost",
+      "arguments": {
+        "coverage_id": "C005",
+        "date_of_service": "2026-11-30",
+        "services": [
+          {
+            "cpt_code": "99213",
+            "icd10_codes": [
+              "R63.1",
+              "R63.2",
+              "R35.0",
+              "Z83.3",
+              "Z63.5"
+            ]
+          },
+          {
+            "cpt_code": "82962",
+            "icd10_codes": [
+              "R63.1",
+              "R63.2",
+              "R35.0"
+            ]
+          },
+          {
+            "cpt_code": "36416",
+            "icd10_codes": [
+              "R63.1",
+              "R63.2",
+              "R35.0"
+            ]
+          },
+          {
+            "cpt_code": "81002",
+            "icd10_codes": [
+              "R35.0",
+              "R63.1",
+              "R63.2"
+            ]
+          }
+        ]
+      },
+      "result": {
+        "coverage_id": "C005",
+        "network_status": "in_network",
+        "lines": [
+          {
+            "cpt_code": "99213",
+            "decision": "covered",
+            "charge": 150.0,
+            "allowed_amount": 82.5,
+            "deductible": 0.0,
+            "copay": 40.0,
+            "coinsurance": 0.0,
+            "plan_pays": 42.5,
+            "patient_pays": 40.0,
+            "balance_bill": 0.0,
+            "contractual_adjustment": 67.5,
+            "notes": []
+          },
+          {
+            "cpt_code": "82962",
+            "decision": "not_covered",
+            "charge": 18.0,
+            "allowed_amount": null,
+            "deductible": 0.0,
+            "copay": 0.0,
+            "coinsurance": 0.0,
+            "plan_pays": 0.0,
+            "patient_pays": 18.0,
+            "balance_bill": 0.0,
+            "contractual_adjustment": 0.0,
+            "notes": [
+              "Not payable by the plan; patient responsible for the full charge if they agreed to pay in advance"
+            ]
+          },
+          {
+            "cpt_code": "36416",
+            "decision": "covered",
+            "charge": 12.0,
+            "allowed_amount": 6.6,
+            "deductible": 6.6,
+            "copay": 0.0,
+            "coinsurance": 0.0,
+            "plan_pays": 0.0,
+            "patient_pays": 6.6,
+            "balance_bill": 0.0,
+            "contractual_adjustment": 5.4,
+            "notes": []
+          },
+          {
+            "cpt_code": "81002",
+            "decision": "not_covered",
+            "charge": 14.0,
+            "allowed_amount": null,
+            "deductible": 0.0,
+            "copay": 0.0,
+            "coinsurance": 0.0,
+            "plan_pays": 0.0,
+            "patient_pays": 14.0,
+            "balance_bill": 0.0,
+            "contractual_adjustment": 0.0,
+            "notes": [
+              "Not payable by the plan; patient responsible for the full charge if they agreed to pay in advance"
+            ]
+          }
+        ],
+        "totals": {
+          "charge": 194.0,
+          "allowed_amount": 89.1,
+          "deductible": 6.6,
+          "copay": 40.0,
+          "coinsurance": 0.0,
+          "plan_pays": 42.5,
+          "patient_pays": 78.6,
+          "balance_bill": 0.0,
+          "contractual_adjustment": 72.9,
+          "not_covered_charges": 32.0
+        },
+        "deductible_remaining_after": 2893.4,
+        "out_of_pocket_remaining_after": 8353.4
+      }
+    },
+    {
+      "seq": 74,
+      "t": 106.4,
+      "kind": "llm_call",
+      "actor": "Insurance verification agent",
+      "messages_sent": 14,
+      "last_message_role": "tool",
+      "tools_offered": [
+        "get_patient_coverages",
+        "verify_member",
+        "check_eligibility",
+        "check_service_coverage",
+        "estimate_patient_cost"
+      ],
+      "tool_calls_requested": [],
+      "reply": "{\"patient\": {\"patient_id\": \"P005\", \"name\": \"Sofia Marchetti\", \"dob\": \"2001-01-30\", \"sex\": \"F\", \"mrn\": \"MRN-101779\"}, \"coverage\": {\"coverage_id\": \"C005\", \"payer\": \"Pinnacle Health Plans\", \"plan\": \"Pinnacle Essential PPO\", \"plan_type\": \"PPO\", \"member_id\": \"PHP655201847\", \"group_number\": \"GRP-58210\", \"relationship_to_subscriber\": \"child\", \"subscriber\": \"Paolo Marchetti\", \"effective_date\": \"2021-01-01\", \"termination_date\": null, \"network_status\": \"in_network\"}, \"identity_verification\": {\"verified\": true, \"mismatched_fields\": []}, \"eligibility\": {\"status\": \"eligible_with_issues\", \"reasons\": [\"Cover",
+      "prompt_tokens": 8569,
+      "completion_tokens": 2927,
+      "seconds": 10.4
+    },
+    {
+      "seq": 75,
+      "t": 106.4,
+      "kind": "agent_finished",
+      "actor": "Orchestrator",
+      "agent": "Insurance verification agent",
+      "seconds": 17.6,
+      "returned": {
+        "eligibility": {
+          "status": "eligible_with_issues",
+          "reasons": [
+            "82962: not covered (Point-of-care testing excluded; send specimen to a network reference lab)",
+            "81002: not covered (Point-of-care testing excluded; send specimen to a network reference lab)"
+          ]
+        },
+        "totals": {
+          "charge": 194.0,
+          "allowed_amount": 89.1,
+          "deductible": 6.6,
+          "copay": 40.0,
+          "coinsurance": 0.0,
+          "plan_pays": 42.5,
+          "patient_pays": 78.6,
+          "balance_bill": 0.0,
+          "not_covered_charges": 32.0
+        },
+        "services": [
+          [
+            "99213",
+            "covered",
+            42.5,
+            40.0
+          ],
+          [
+            "82962",
+            "not_covered",
+            0.0,
+            18.0
+          ],
+          [
+            "36416",
+            "covered",
+            0.0,
+            6.6
+          ],
+          [
+            "81002",
+            "not_covered",
+            0.0,
+            14.0
+          ]
+        ],
+        "needs_review": []
+      }
+    },
+    {
+      "seq": 76,
+      "t": 106.4,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "insurance",
+      "wrote_to_state": [
+        "insurance",
+        "patient_id"
+      ]
+    },
+    {
+      "seq": 77,
+      "t": 106.4,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "coverage_route",
+      "label": "Orchestrator: claim or self-pay?",
+      "step_kind": "orchestrator"
+    },
+    {
+      "seq": 78,
+      "t": 106.4,
+      "kind": "decision",
+      "actor": "Orchestrator",
+      "point": "coverage_route",
+      "options": [
+        "claim",
+        "self_pay"
+      ],
+      "choice": "claim",
+      "reason": "Coverage is active; building the insurance claim.",
+      "decided_by": "rule",
+      "at": "2026-11-30T04:07:37+00:00"
+    },
+    {
+      "seq": 79,
+      "t": 106.4,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "coverage_route",
+      "wrote_to_state": []
+    },
+    {
+      "seq": 80,
+      "t": 106.4,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "claim",
+      "label": "Claim submission agent",
+      "step_kind": "agent"
+    },
+    {
+      "seq": 81,
+      "t": 106.4,
+      "kind": "agent_started",
+      "actor": "Orchestrator",
+      "agent": "Claim submission agent",
+      "handed": {
+        "patient_id": "P005",
+        "icd10": [
+          "R63.1",
+          "R63.2",
+          "R35.0",
+          "Z83.3",
+          "Z63.5"
+        ],
+        "cpt": [
+          "99213 (performed)",
+          "82962 (performed)",
+          "36416 (performed)",
+          "81002 (ordered)"
+        ],
+        "rejected": [
+          "R35.8",
+          "E11.9",
+          "99203",
+          "81003"
+        ],
+        "needs_review": 7
+      }
+    },
+    {
+      "seq": 82,
+      "t": 107.4,
+      "kind": "llm_call",
+      "actor": "Claim submission agent",
+      "messages_sent": 2,
+      "last_message_role": "user",
+      "tools_offered": [
+        "get_claim",
+        "scrub_claim",
+        "submit_claim",
+        "get_remittance"
+      ],
+      "tool_calls_requested": [
+        {
+          "tool": "get_claim",
+          "arguments": "{\"claim_id\": \"CLM-101779-20261130\"}"
+        }
+      ],
+      "reply": "",
+      "prompt_tokens": 2436,
+      "completion_tokens": 60,
+      "seconds": 1.0
+    },
+    {
+      "seq": 83,
+      "t": 107.4,
+      "kind": "tool_call",
+      "actor": "Claim submission agent",
+      "tool": "get_claim",
+      "arguments": {
+        "claim_id": "CLM-101779-20261130"
+      },
+      "result": {
+        "claim_id": "CLM-101779-20261130",
+        "status": "ready",
+        "hold_reasons": [],
+        "date_of_service": "2026-11-30",
+        "cms1500": {
+          "carrier": {
+            "payer_id": "PHP",
+            "name": "Pinnacle Health Plans",
+            "address": "PO Box 7700, Atlanta, GA 30357"
+          },
+          "1_insurance_type": "Group Health Plan",
+          "1a_insured_id": "PHP655201847",
+          "2_patient_name": "MARCHETTI, SOFIA",
+          "3_patient_dob": "2001-01-30",
+          "3_patient_sex": "F",
+          "4_insured_name": "MARCHETTI, PAOLO",
+          "5_patient_address": {
+            "street": "9 Willow Way",
+            "city": "Sherman",
+            "state": "IL",
+            "zip": "62684",
+            "phone": "217-555-0105"
+          },
+          "6_patient_relationship": "child",
+          "7_insured_address": {
+            "street": "9 Willow Way",
+            "city": "Sherman",
+            "state": "IL",
+            "zip": "62684",
+            "phone": "217-555-0105"
+          },
+          "8_reserved": null,
+          "9_other_insured_name": null,
+          "9a_other_insured_policy": null,
+          "9d_other_insurance_plan": null,
+          "10a_employment_related": false,
+          "10b_auto_accident": false,
+          "10b_state": null,
+          "10c_other_accident": false,
+          "10d_claim_codes": null,
+          "11_insured_group_number": "GRP-58210",
+          "11a_insured_dob": "1965-04-11",
+          "11a_insured_sex": "M",
+          "11b_other_claim_id": null,
+          "11c_insurance_plan_name": "Pinnacle Essential PPO",
+          "11d_another_health_plan": false,
+          "12_patient_signature": "SIGNATURE ON FILE",
+          "12_date": "2026-11-30",
+          "13_insured_signature": "SIGNATURE ON FILE",
+          "14_date_of_current_illness": null,
+          "14_qualifier": null,
+          "15_other_date": null,
+          "16_unable_to_work": null,
+          "17_referring_provider": null,
+          "17b_referring_npi": null,
+          "18_hospitalization_dates": null,
+          "19_additional_claim_info": null,
+          "20_outside_lab": false,
+          "20_outside_lab_charges": null,
+          "21_icd_indicator": "0",
+          "21_diagnoses": [
+            {
+              "letter": "A",
+              "code": "R63.1",
+              "description": "Polydipsia"
+            },
+            {
+              "letter": "B",
+              "code": "R63.2",
+              "description": "Polyphagia"
+            },
+            {
+              "letter": "C",
+              "code": "R35.0",
+              "description": "Frequency of micturition"
+            },
+            {
+              "letter": "D",
+              "code": "Z83.3",
+              "description": "Family history of diabetes mellitus"
+            },
+            {
+              "letter": "E",
+              "code": "Z63.5",
+              "description": "Disruption of family by separation and divorce"
+            }
+          ],
+          "22_resubmission_code": null,
+          "22_original_ref_no": null,
+          "23_prior_authorization_number": null,
+          "24_service_lines": [
+            {
+              "24a_date_from": "2026-11-30",
+              "24a_date_to": "2026-11-30",
+              "24b_place_of_service": "11",
+              "24c_emg": null,
+              "24d_cpt_code": "99213",
+              "24d_modifiers": [],
+              "24e_diagnosis_pointer": "ABCD",
+              "24f_charges": 150.0,
+              "24g_units": 1,
+              "24h_epsdt": null,
+              "24j_rendering_npi": "1093847568",
+              "description": "Established patient office/outpatient visit, low medical decision making (or 20+ minutes total time)",
+              "linked_icd10": [
+                "R63.1",
+                "R63.2",
+                "R35.0",
+                "Z83.3",
+                "Z63.5"
+              ],
+              "unlinked_icd10": [],
+              "pointers_dropped": [
+                "E"
+              ],
+              "coding_status": "performed"
+            },
+            {
+              "24a_date_from": "2026-11-30",
+              "24a_date_to": "2026-11-30",
+              "24b_place_of_service": "11",
+              "24c_emg": null,
+              "24d_cpt_code": "36416",
+              "24d_modifiers": [],
+              "24e_diagnosis_pointer": "ABC",
+              "24f_charges": 12.0,
+              "24g_units": 1,
+              "24h_epsdt": null,
+              "24j_rendering_npi": "1093847568",
+              "description": "Collection of capillary blood specimen (finger, heel, or ear stick)",
+              "linked_icd10": [
+                "R63.1",
+                "R63.2",
+                "R35.0"
+              ],
+              "unlinked_icd10": [],
+              "pointers_dropped": [],
+              "coding_status": "performed"
+            }
+          ],
+          "25_federal_tax_id": "84-3920175",
+          "25_tax_id_type": "EIN",
+          "26_patient_account_no": "MRN-101779",
+          "27_accept_assignment": true,
+          "28_total_charge": 162.0,
+          "29_amount_paid": 0.0,
+          "30_reserved": null,
+          "31_physician_signature": "Morgan Ellis, MD",
+          "31_date": "2026-11-30",
+          "32_service_facility": {
+            "name": "Riverside Family Medicine",
+            "address": "410 Riverside Ave, Suite 200, Springfield, IL 62701",
+            "npi": "1720394851"
+          },
+          "33_billing_provider": {
+            "name": "Riverside Family Medicine",
+            "address": "410 Riverside Ave, Suite 200, Springfield, IL 62701",
+            "phone": "217-555-0150",
+            "npi": "1720394851"
+          }
+        },
+        "patient_bill": {
+          "lines": [
+            {
+              "cpt_code": "82962",
+              "description": "Glucose, blood, by glucose monitoring device (glucometer, point-of-care fingerstick)",
+              "amount": 18.0,
+              "reason": "Point-of-care testing excluded; send specimen to a network reference lab"
+            },
+            {
+              "cpt_code": "81002",
+              "description": "Urinalysis by dipstick or tablet reagent, non-automated, without microscopy (in-office dipstick)",
+              "amount": 14.0,
+              "reason": "Point-of-care testing excluded; send specimen to a network reference lab"
+            }
+          ],
+          "total": 32.0,
+          "requires_signed_agreement": true
+        },
+        "write_offs": [],
+        "documented_tests": [
+          {
+            "name": "Blood glucose test (quick blood test checking blood sugar levels)",
+            "setting": "in_office",
+            "status": "performed"
+          },
+          {
+            "name": "Urine sample",
+            "setting": null,
+            "status": "ordered"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 84,
+      "t": 109.9,
+      "kind": "llm_call",
+      "actor": "Claim submission agent",
+      "messages_sent": 4,
+      "last_message_role": "tool",
+      "tools_offered": [
+        "get_claim",
+        "scrub_claim",
+        "submit_claim",
+        "get_remittance"
+      ],
+      "tool_calls_requested": [
+        {
+          "tool": "scrub_claim",
+          "arguments": "{\"claim_id\": \"CLM-101779-20261130\"}"
+        }
+      ],
+      "reply": "",
+      "prompt_tokens": 4581,
+      "completion_tokens": 383,
+      "seconds": 2.5
+    },
+    {
+      "seq": 85,
+      "t": 109.9,
+      "kind": "tool_call",
+      "actor": "Claim submission agent",
+      "tool": "scrub_claim",
+      "arguments": {
+        "claim_id": "CLM-101779-20261130"
+      },
+      "result": {
+        "claim_id": "CLM-101779-20261130",
+        "passed": true,
+        "error_count": 0,
+        "warning_count": 1,
+        "findings": [
+          {
+            "severity": "warning",
+            "box": "24 line 1",
+            "message": "99213 has more than 4 linked diagnoses; extra pointers dropped"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 86,
+      "t": 114.8,
+      "kind": "llm_call",
+      "actor": "Claim submission agent",
+      "messages_sent": 6,
+      "last_message_role": "tool",
+      "tools_offered": [
+        "get_claim",
+        "scrub_claim",
+        "submit_claim",
+        "get_remittance"
+      ],
+      "tool_calls_requested": [
+        {
+          "tool": "submit_claim",
+          "arguments": "{\"claim_id\": \"CLM-101779-20261130\"}"
+        }
+      ],
+      "reply": "",
+      "prompt_tokens": 4747,
+      "completion_tokens": 880,
+      "seconds": 4.9
+    },
+    {
+      "seq": 87,
+      "t": 114.8,
+      "kind": "tool_call",
+      "actor": "Claim submission agent",
+      "tool": "submit_claim",
+      "arguments": {
+        "claim_id": "CLM-101779-20261130"
+      },
+      "result": {
+        "accepted": true,
+        "claim_id": "CLM-101779-20261130",
+        "control_number": "CCN1930499588",
+        "clearinghouse": "MockClear Clearinghouse",
+        "payer": "Pinnacle Health Plans",
+        "received_date": "2026-11-30",
+        "box_19_note": null
+      }
+    },
+    {
+      "seq": 88,
+      "t": 117.3,
+      "kind": "llm_call",
+      "actor": "Claim submission agent",
+      "messages_sent": 8,
+      "last_message_role": "tool",
+      "tools_offered": [
+        "get_claim",
+        "scrub_claim",
+        "submit_claim",
+        "get_remittance"
+      ],
+      "tool_calls_requested": [
+        {
+          "tool": "get_remittance",
+          "arguments": "{\"control_number\": \"CCN1930499588\"}"
+        }
+      ],
+      "reply": "",
+      "prompt_tokens": 4913,
+      "completion_tokens": 358,
+      "seconds": 2.5
+    },
+    {
+      "seq": 89,
+      "t": 117.3,
+      "kind": "tool_call",
+      "actor": "Claim submission agent",
+      "tool": "get_remittance",
+      "arguments": {
+        "control_number": "CCN1930499588"
+      },
+      "result": {
+        "found": true,
+        "control_number": "CCN1930499588",
+        "claim_id": "CLM-101779-20261130",
+        "payer": "Pinnacle Health Plans",
+        "claim_status": "paid",
+        "processed_as": "primary",
+        "network_status": "in_network",
+        "lines": [
+          {
+            "cpt_code": "99213",
+            "status": "paid",
+            "charge": 150.0,
+            "allowed_amount": 82.5,
+            "paid": 42.5,
+            "patient_responsibility": 40.0,
+            "adjustments": [
+              {
+                "group": "CO",
+                "code": "45",
+                "reason": "Charge exceeds the allowed amount",
+                "amount": 67.5
+              },
+              {
+                "group": "PR",
+                "code": "3",
+                "reason": "Copay",
+                "amount": 40.0
+              }
+            ]
+          },
+          {
+            "cpt_code": "36416",
+            "status": "processed_no_payment",
+            "charge": 12.0,
+            "allowed_amount": 6.6,
+            "paid": 0.0,
+            "patient_responsibility": 6.6,
+            "adjustments": [
+              {
+                "group": "CO",
+                "code": "45",
+                "reason": "Charge exceeds the allowed amount",
+                "amount": 5.4
+              },
+              {
+                "group": "PR",
+                "code": "1",
+                "reason": "Deductible",
+                "amount": 6.6
+              }
+            ]
+          }
+        ],
+        "totals": {
+          "charge": 162.0,
+          "allowed_amount": 89.1,
+          "paid": 42.5,
+          "patient_responsibility": 46.6,
+          "contractual_adjustment": 72.9
+        },
+        "payment": {
+          "method": "EFT",
+          "trace_number": "EFT1930499588",
+          "expected_date": "2026-12-14"
+        },
+        "clinic_totals": {
+          "patient_bill": 32.0,
+          "write_offs": 0,
+          "patient_owes_total": 78.6
+        }
+      }
+    },
+    {
+      "seq": 90,
+      "t": 121.3,
+      "kind": "llm_call",
+      "actor": "Claim submission agent",
+      "messages_sent": 10,
+      "last_message_role": "tool",
+      "tools_offered": [
+        "get_claim",
+        "scrub_claim",
+        "submit_claim",
+        "get_remittance"
+      ],
+      "tool_calls_requested": [
+        {
+          "tool": "get_claim",
+          "arguments": "{\"claim_id\": \"CLM-101779-20261130\"}"
+        }
+      ],
+      "reply": "",
+      "prompt_tokens": 5524,
+      "completion_tokens": 725,
+      "seconds": 4.0
+    },
+    {
+      "seq": 91,
+      "t": 121.3,
+      "kind": "tool_call",
+      "actor": "Claim submission agent",
+      "tool": "get_claim",
+      "arguments": {
+        "claim_id": "CLM-101779-20261130"
+      },
+      "result": {
+        "claim_id": "CLM-101779-20261130",
+        "status": "ready",
+        "hold_reasons": [],
+        "date_of_service": "2026-11-30",
+        "cms1500": {
+          "carrier": {
+            "payer_id": "PHP",
+            "name": "Pinnacle Health Plans",
+            "address": "PO Box 7700, Atlanta, GA 30357"
+          },
+          "1_insurance_type": "Group Health Plan",
+          "1a_insured_id": "PHP655201847",
+          "2_patient_name": "MARCHETTI, SOFIA",
+          "3_patient_dob": "2001-01-30",
+          "3_patient_sex": "F",
+          "4_insured_name": "MARCHETTI, PAOLO",
+          "5_patient_address": {
+            "street": "9 Willow Way",
+            "city": "Sherman",
+            "state": "IL",
+            "zip": "62684",
+            "phone": "217-555-0105"
+          },
+          "6_patient_relationship": "child",
+          "7_insured_address": {
+            "street": "9 Willow Way",
+            "city": "Sherman",
+            "state": "IL",
+            "zip": "62684",
+            "phone": "217-555-0105"
+          },
+          "8_reserved": null,
+          "9_other_insured_name": null,
+          "9a_other_insured_policy": null,
+          "9d_other_insurance_plan": null,
+          "10a_employment_related": false,
+          "10b_auto_accident": false,
+          "10b_state": null,
+          "10c_other_accident": false,
+          "10d_claim_codes": null,
+          "11_insured_group_number": "GRP-58210",
+          "11a_insured_dob": "1965-04-11",
+          "11a_insured_sex": "M",
+          "11b_other_claim_id": null,
+          "11c_insurance_plan_name": "Pinnacle Essential PPO",
+          "11d_another_health_plan": false,
+          "12_patient_signature": "SIGNATURE ON FILE",
+          "12_date": "2026-11-30",
+          "13_insured_signature": "SIGNATURE ON FILE",
+          "14_date_of_current_illness": null,
+          "14_qualifier": null,
+          "15_other_date": null,
+          "16_unable_to_work": null,
+          "17_referring_provider": null,
+          "17b_referring_npi": null,
+          "18_hospitalization_dates": null,
+          "19_additional_claim_info": null,
+          "20_outside_lab": false,
+          "20_outside_lab_charges": null,
+          "21_icd_indicator": "0",
+          "21_diagnoses": [
+            {
+              "letter": "A",
+              "code": "R63.1",
+              "description": "Polydipsia"
+            },
+            {
+              "letter": "B",
+              "code": "R63.2",
+              "description": "Polyphagia"
+            },
+            {
+              "letter": "C",
+              "code": "R35.0",
+              "description": "Frequency of micturition"
+            },
+            {
+              "letter": "D",
+              "code": "Z83.3",
+              "description": "Family history of diabetes mellitus"
+            },
+            {
+              "letter": "E",
+              "code": "Z63.5",
+              "description": "Disruption of family by separation and divorce"
+            }
+          ],
+          "22_resubmission_code": null,
+          "22_original_ref_no": null,
+          "23_prior_authorization_number": null,
+          "24_service_lines": [
+            {
+              "24a_date_from": "2026-11-30",
+              "24a_date_to": "2026-11-30",
+              "24b_place_of_service": "11",
+              "24c_emg": null,
+              "24d_cpt_code": "99213",
+              "24d_modifiers": [],
+              "24e_diagnosis_pointer": "ABCD",
+              "24f_charges": 150.0,
+              "24g_units": 1,
+              "24h_epsdt": null,
+              "24j_rendering_npi": "1093847568",
+              "description": "Established patient office/outpatient visit, low medical decision making (or 20+ minutes total time)",
+              "linked_icd10": [
+                "R63.1",
+                "R63.2",
+                "R35.0",
+                "Z83.3",
+                "Z63.5"
+              ],
+              "unlinked_icd10": [],
+              "pointers_dropped": [
+                "E"
+              ],
+              "coding_status": "performed"
+            },
+            {
+              "24a_date_from": "2026-11-30",
+              "24a_date_to": "2026-11-30",
+              "24b_place_of_service": "11",
+              "24c_emg": null,
+              "24d_cpt_code": "36416",
+              "24d_modifiers": [],
+              "24e_diagnosis_pointer": "ABC",
+              "24f_charges": 12.0,
+              "24g_units": 1,
+              "24h_epsdt": null,
+              "24j_rendering_npi": "1093847568",
+              "description": "Collection of capillary blood specimen (finger, heel, or ear stick)",
+              "linked_icd10": [
+                "R63.1",
+                "R63.2",
+                "R35.0"
+              ],
+              "unlinked_icd10": [],
+              "pointers_dropped": [],
+              "coding_status": "performed"
+            }
+          ],
+          "25_federal_tax_id": "84-3920175",
+          "25_tax_id_type": "EIN",
+          "26_patient_account_no": "MRN-101779",
+          "27_accept_assignment": true,
+          "28_total_charge": 162.0,
+          "29_amount_paid": 0.0,
+          "30_reserved": null,
+          "31_physician_signature": "Morgan Ellis, MD",
+          "31_date": "2026-11-30",
+          "32_service_facility": {
+            "name": "Riverside Family Medicine",
+            "address": "410 Riverside Ave, Suite 200, Springfield, IL 62701",
+            "npi": "1720394851"
+          },
+          "33_billing_provider": {
+            "name": "Riverside Family Medicine",
+            "address": "410 Riverside Ave, Suite 200, Springfield, IL 62701",
+            "phone": "217-555-0150",
+            "npi": "1720394851"
+          }
+        },
+        "patient_bill": {
+          "lines": [
+            {
+              "cpt_code": "82962",
+              "description": "Glucose, blood, by glucose monitoring device (glucometer, point-of-care fingerstick)",
+              "amount": 18.0,
+              "reason": "Point-of-care testing excluded; send specimen to a network reference lab"
+            },
+            {
+              "cpt_code": "81002",
+              "description": "Urinalysis by dipstick or tablet reagent, non-automated, without microscopy (in-office dipstick)",
+              "amount": 14.0,
+              "reason": "Point-of-care testing excluded; send specimen to a network reference lab"
+            }
+          ],
+          "total": 32.0,
+          "requires_signed_agreement": true
+        },
+        "write_offs": [],
+        "documented_tests": [
+          {
+            "name": "Blood glucose test (quick blood test checking blood sugar levels)",
+            "setting": "in_office",
+            "status": "performed"
+          },
+          {
+            "name": "Urine sample",
+            "setting": null,
+            "status": "ordered"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 92,
+      "t": 129.2,
+      "kind": "llm_call",
+      "actor": "Claim submission agent",
+      "messages_sent": 12,
+      "last_message_role": "tool",
+      "tools_offered": [
+        "get_claim",
+        "scrub_claim",
+        "submit_claim",
+        "get_remittance"
+      ],
+      "tool_calls_requested": [],
+      "reply": "{\"claim_id\": \"CLM-101779-20261130\", \"decision\": \"submitted\", \"review_reasons\": [], \"box_19_note\": null, \"scrub_notes\": [\"Warning on line 1 (99213): it has more than 4 linked diagnoses, so the extra pointer (E, Z63.5) was dropped from the claim; this is routine and does not block submission. The claim also lists Z63.5 among linked codes in the tool output, which conflicts with the dropped-pointer note, so staff may want to confirm the 837 pointers.\"], \"remittance_explanation\": \"Pinnacle Health Plans accepted the claim as primary and processed it as in-network with control number CCN1930499588. ",
+      "prompt_tokens": 7669,
+      "completion_tokens": 1480,
+      "seconds": 7.9
+    },
+    {
+      "seq": 93,
+      "t": 129.2,
+      "kind": "agent_finished",
+      "actor": "Orchestrator",
+      "agent": "Claim submission agent",
+      "seconds": 22.8,
+      "returned": {
+        "claim_id": "CLM-101779-20261130",
+        "decision": "submitted",
+        "status": "ready",
+        "hold_reasons": [],
+        "review_reasons": [],
+        "agent_decision_overridden": null,
+        "clinic_totals": {
+          "patient_bill": 32.0,
+          "write_offs": 0,
+          "patient_owes_total": 78.6
+        },
+        "needs_review": null,
+        "control_number": "CCN1930499588",
+        "remittance": {
+          "charge": 162.0,
+          "allowed_amount": 89.1,
+          "paid": 42.5,
+          "patient_responsibility": 46.6,
+          "contractual_adjustment": 72.9
+        }
+      }
+    },
+    {
+      "seq": 94,
+      "t": 129.2,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "claim",
+      "wrote_to_state": [
+        "claim"
+      ]
+    },
+    {
+      "seq": 95,
+      "t": 129.2,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "claim_review",
+      "label": "Orchestrator: does the claim need a person?",
+      "step_kind": "orchestrator"
+    },
+    {
+      "seq": 96,
+      "t": 129.2,
+      "kind": "decision",
+      "actor": "Orchestrator",
+      "point": "claim_review",
+      "options": [
+        "ask_person",
+        "done"
+      ],
+      "choice": "done",
+      "reason": "Claim result: submitted.",
+      "decided_by": "rule",
+      "at": "2026-11-30T04:08:00+00:00"
+    },
+    {
+      "seq": 97,
+      "t": 129.2,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "claim_review",
+      "wrote_to_state": []
+    },
+    {
+      "seq": 98,
+      "t": 129.2,
+      "kind": "step_started",
+      "actor": "Orchestrator",
+      "step": "finalize",
+      "label": "Orchestrator: run summary",
+      "step_kind": "orchestrator"
+    },
+    {
+      "seq": 99,
+      "t": 129.2,
+      "kind": "summary_request",
+      "actor": "Orchestrator",
+      "digest": {
+        "audio": "dialog_0060_0126.opus",
+        "chief_complaint": "Increased thirst and hunger for approximately 2 weeks.",
+        "stopped": null,
+        "decisions": [
+          {
+            "point": "triage",
+            "choice": "continue",
+            "by": "orchestrator",
+            "reason": "The recording is a clinical conversation between a physician and a patient about symptoms, history, and a diabetes workup, and the transcript is intelligible at about 642 words over 240 seconds. It is usable for documentation and billing."
+          },
+          {
+            "point": "label_review",
+            "choice": "continue",
+            "by": "orchestrator",
+            "reason": "Every turn's content matches its speaker label: the doctor asks questions and gives instructions, and the patient describes symptoms, history, and logistics. No turn clearly belongs to the other speaker."
+          },
+          {
+            "point": "code_review",
+            "choice": "pause",
+            "by": "orchestrator",
+            "reason": "Several flags could change billed codes or the visit level: 99213 would become 99203 if the patient is new, and the glucose and urinalysis codes (82962/36416/81002) depend on unconfirmed collection and testing methods. A person needs to confirm these before the insurance check and claim."
+          },
+          {
+            "point": "code_review_answer",
+            "choice": "approve",
+            "by": "person",
+            "reason": "Staff approved the codes. Note: Reviewed the flags; codes approved for billing."
+          },
+          {
+            "point": "coverage_route",
+            "choice": "claim",
+            "by": "rule",
+            "reason": "Coverage is active; building the insurance claim."
+          },
+          {
+            "point": "claim_review",
+            "choice": "done",
+            "by": "rule",
+            "reason": "Claim result: submitted."
+          }
+        ],
+        "codes": [
+          "R63.1",
+          "R63.2",
+          "R35.0",
+          "Z83.3",
+          "Z63.5",
+          "99213",
+          "82962",
+          "36416",
+          "81002"
+        ],
+        "insurance_status": "eligible_with_issues",
+        "claim_decision": "submitted",
+        "claim_hold_reasons": [],
+        "claim_review_reasons": [],
+        "remittance_status": "paid"
+      }
+    },
+    {
+      "seq": 100,
+      "t": 131.2,
+      "kind": "llm_call",
+      "actor": "Orchestrator",
+      "messages_sent": 2,
+      "last_message_role": "user",
+      "tools_offered": [],
+      "tool_calls_requested": [],
+      "reply": "{\"summary\": \"The visit was a physician-patient conversation about roughly two weeks of increased thirst and hunger, with a diabetes workup. The pipeline continued past triage and speaker-label review, then paused at code review because the visit level (99213 versus 99203 if the patient is new) and the glucose and urinalysis codes depended on unconfirmed details. Staff approved the codes, and the claim was submitted and paid despite an eligible-with-issues insurance status.\"}",
+      "prompt_tokens": 902,
+      "completion_tokens": 315,
+      "seconds": 2.0
+    },
+    {
+      "seq": 101,
+      "t": 131.2,
+      "kind": "summary_result",
+      "actor": "Orchestrator",
+      "summary": "The visit was a physician-patient conversation about roughly two weeks of increased thirst and hunger, with a diabetes workup. The pipeline continued past triage and speaker-label review, then paused at code review because the visit level (99213 versus 99203 if the patient is new) and the glucose and urinalysis codes depended on unconfirmed details. Staff approved the codes, and the claim was submitted and paid despite an eligible-with-issues insurance status."
+    },
+    {
+      "seq": 102,
+      "t": 131.2,
+      "kind": "step_completed",
+      "actor": "Orchestrator",
+      "step": "finalize",
+      "wrote_to_state": [
+        "status",
+        "summary"
+      ]
+    }
+  ],
+  "final_state": {
+    "run_id": "95567f0ffabd",
+    "audio_name": "dialog_0060_0126.opus",
+    "patient_id": "P005",
+    "status": "completed",
+    "stop_reason": null,
+    "transcript": {
+      "text": "Right. Well, Kristen, good to meet you. So, tell me what brings you in today. Good day, Dr. Norudin. To be frank, I've been unusually thirsty and hungry lately. More so than I should be, I think. It's been going on for a couple of weeks now, and it's bothersome. Thirsty and hungry. A couple of weeks, you say? All right. And is this significantly different than usual? Yes, quite. I always have a good appetite, mind you, and I drink a fair amount of water with my work, but this is constant. I find myself reaching for another glass almost immediately after finishing one, and I'm still feeling peckish. It's unsettling, to be honest. I'm never full. Unsettling. Yes, well, a lot of things can cause that, of course. It could be stress changes in your diet Are you under any particular stress at the moment Stress Well the divorce has been finalized recently So there some emotional upheaval I suppose though I thought I was handling it alright Work's been steady enough, thankfully. No changes to my diet. No, same as always, really. Oatmeal for breakfast, sandwich for lunch, something simple for dinner. Nothing fancy. Right. Divorce finalized very recent. Just last month, Dr. June the 15th, to be precise. It's a relief in some ways, but also a bit lonely if I'm being honest. I'm not one for dwelling, though. I try to keep busy. It's just, this thirst and hunger is new, and it's interfering with my work to a degree. I find myself needing breaks more often. Alright, well frequent thirst and hunger can be linked to emotional stress, certainly, but we need to rule out anything else Have you noticed any changes in your well how often you urinating Now that you mention it yes I suppose I have A bit more frequent perhaps I not paid it much mind to be frank I just assumed it was the increased fluid intake Is that unusual? I apologize, I'm not terribly knowledgeable on these matters. No, no apology necessary. Increased urination with increased thirst and hunger. That's That's something we need to investigate a bit further. It could be a sign of a number of things, including diabetes. Now, I'm not saying you have diabetes, mind you. We just need to do a few tests to rule it out. Do you have any family history of diabetes? Diabetes. My mother's side, yes. My grandmother had it, I believe. She needed injections, as I recall. I wasn't terribly close to her, so I don't know the specifics. Is it serious? I apologize for all the questions, doctor. I just prefer to be prepared. It can be serious, yes, if left untreated, but it also very manageable with proper care That why we doing this now I going to need to do a quick blood test It check your blood sugar levels and I like to do a urine sample as well Just standard procedure all right Yes, of course. Whatever you deem necessary, Doctor. A blood test and a urine sample. Quite all right. Where shall I proceed? I'd like to get this sorted as quickly as possible, if you don't mind. I have a shipment arriving this afternoon. All right. The restroom is just through there. There's a collection cup in there and instructions on the counter. Just bring the sample back to me and we'll get the blood test done right here. I'll have you sit up on the exam table. Don't worry. It'll only take a few minutes. And honestly, it's likely nothing. People worry too much these days, but we always best check. All right. Yes, of course. Checking is wise. Thank you, doctor. I'll be as swift as possible. Honestly, some people always jumping to conclusions. But better safe than sorry, I suppose.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.72,
+          "text": "Right. Well, Kristen, good to meet you. So, tell me what brings you in today."
+        },
+        {
+          "start": 6.3399997,
+          "end": 12.0,
+          "text": "Good day, Dr. Norudin. To be frank, I've been unusually thirsty and hungry lately."
+        },
+        {
+          "start": 12.62,
+          "end": 18.74,
+          "text": "More so than I should be, I think. It's been going on for a couple of weeks now, and it's bothersome."
+        },
+        {
+          "start": 20.1,
+          "end": 26.9,
+          "text": "Thirsty and hungry. A couple of weeks, you say? All right. And is this significantly different than usual?"
+        },
+        {
+          "start": 26.9,
+          "end": 36.62,
+          "text": "Yes, quite. I always have a good appetite, mind you, and I drink a fair amount of water with my work, but this is constant."
+        },
+        {
+          "start": 37.36,
+          "end": 43.36,
+          "text": "I find myself reaching for another glass almost immediately after finishing one, and I'm still feeling peckish."
+        },
+        {
+          "start": 43.8,
+          "end": 46.78,
+          "text": "It's unsettling, to be honest. I'm never full."
+        },
+        {
+          "start": 48.18,
+          "end": 53.36,
+          "text": "Unsettling. Yes, well, a lot of things can cause that, of course."
+        },
+        {
+          "start": 53.36,
+          "end": 69.267456,
+          "text": "It could be stress changes in your diet Are you under any particular stress at the moment Stress Well the divorce has been finalized recently So there some emotional upheaval I suppose though I thought I was handling it alright"
+        },
+        {
+          "start": 69.267456,
+          "end": 73.267456,
+          "text": "Work's been steady enough, thankfully. No changes to my diet."
+        },
+        {
+          "start": 73.267456,
+          "end": 81.267456,
+          "text": "No, same as always, really. Oatmeal for breakfast, sandwich for lunch, something simple for dinner. Nothing fancy."
+        },
+        {
+          "start": 81.267456,
+          "end": 85.267456,
+          "text": "Right. Divorce finalized very recent."
+        },
+        {
+          "start": 85.267456,
+          "end": 107.88745,
+          "text": "Just last month, Dr. June the 15th, to be precise. It's a relief in some ways, but also a bit lonely if I'm being honest. I'm not one for dwelling, though. I try to keep busy. It's just, this thirst and hunger is new, and it's interfering with my work to a degree. I find myself needing breaks more often."
+        },
+        {
+          "start": 107.88745,
+          "end": 114.44745,
+          "text": "Alright, well frequent thirst and hunger can be linked to emotional stress, certainly,"
+        },
+        {
+          "start": 114.44745,
+          "end": 132.53491,
+          "text": "but we need to rule out anything else Have you noticed any changes in your well how often you urinating Now that you mention it yes I suppose I have A bit more frequent perhaps I not paid it much mind to be frank I just assumed it was the increased fluid intake"
+        },
+        {
+          "start": 132.53491,
+          "end": 137.53491,
+          "text": "Is that unusual? I apologize, I'm not terribly knowledgeable on these matters."
+        },
+        {
+          "start": 137.53491,
+          "end": 143.53491,
+          "text": "No, no apology necessary. Increased urination with increased thirst and hunger. That's"
+        },
+        {
+          "start": 143.53491,
+          "end": 145.7749,
+          "text": "That's something we need to investigate a bit further."
+        },
+        {
+          "start": 146.1949,
+          "end": 149.0549,
+          "text": "It could be a sign of a number of things, including diabetes."
+        },
+        {
+          "start": 149.6349,
+          "end": 152.1749,
+          "text": "Now, I'm not saying you have diabetes, mind you."
+        },
+        {
+          "start": 152.3949,
+          "end": 154.4349,
+          "text": "We just need to do a few tests to rule it out."
+        },
+        {
+          "start": 154.7949,
+          "end": 156.6949,
+          "text": "Do you have any family history of diabetes?"
+        },
+        {
+          "start": 157.59491,
+          "end": 159.9149,
+          "text": "Diabetes. My mother's side, yes."
+        },
+        {
+          "start": 160.4149,
+          "end": 162.1749,
+          "text": "My grandmother had it, I believe."
+        },
+        {
+          "start": 162.9149,
+          "end": 164.8549,
+          "text": "She needed injections, as I recall."
+        },
+        {
+          "start": 165.59491,
+          "end": 168.87491,
+          "text": "I wasn't terribly close to her, so I don't know the specifics."
+        },
+        {
+          "start": 168.87491,
+          "end": 170.6749,
+          "text": "Is it serious?"
+        },
+        {
+          "start": 170.6749,
+          "end": 173.6749,
+          "text": "I apologize for all the questions, doctor."
+        },
+        {
+          "start": 173.6749,
+          "end": 175.6749,
+          "text": "I just prefer to be prepared."
+        },
+        {
+          "start": 175.6749,
+          "end": 178.6749,
+          "text": "It can be serious, yes, if left untreated,"
+        },
+        {
+          "start": 178.6749,
+          "end": 192.04236,
+          "text": "but it also very manageable with proper care That why we doing this now I going to need to do a quick blood test It check your blood sugar levels and I like to do a urine sample as well Just standard procedure all right"
+        },
+        {
+          "start": 192.04236,
+          "end": 199.04236,
+          "text": "Yes, of course. Whatever you deem necessary, Doctor. A blood test and a urine sample. Quite"
+        },
+        {
+          "start": 199.04236,
+          "end": 204.76236,
+          "text": "all right. Where shall I proceed? I'd like to get this sorted as quickly as possible,"
+        },
+        {
+          "start": 204.76236,
+          "end": 208.14235,
+          "text": "if you don't mind. I have a shipment arriving this afternoon."
+        },
+        {
+          "start": 209.02235,
+          "end": 212.46236,
+          "text": "All right. The restroom is just through there. There's a collection cup in there and instructions"
+        },
+        {
+          "start": 212.46236,
+          "end": 216.42235,
+          "text": "on the counter. Just bring the sample back to me and we'll get the blood test done right here."
+        },
+        {
+          "start": 217.00235,
+          "end": 221.28235,
+          "text": "I'll have you sit up on the exam table. Don't worry. It'll only take a few minutes. And honestly,"
+        },
+        {
+          "start": 221.52235,
+          "end": 226.22235,
+          "text": "it's likely nothing. People worry too much these days, but we always best check. All right."
+        },
+        {
+          "start": 226.90234,
+          "end": 232.38235,
+          "text": "Yes, of course. Checking is wise. Thank you, doctor. I'll be as swift as possible."
+        },
+        {
+          "start": 232.38235,
+          "end": 238.34235,
+          "text": "Honestly, some people always jumping to conclusions."
+        },
+        {
+          "start": 238.34235,
+          "end": 240.32236,
+          "text": "But better safe than sorry, I suppose."
+        }
+      ],
+      "duration": 240.32236
+    },
+    "conversation": {
+      "source_file": "dialog_0060_0126.opus",
+      "doctor_name": "Dr. Norudin",
+      "patient_name": "Kristen",
+      "conversation": [
+        {
+          "speaker": "DOCTOR",
+          "text": "Right. Well, Kristen, good to meet you. So, tell me what brings you in today."
+        },
+        {
+          "speaker": "PATIENT",
+          "text": "Good day, Dr. Norudin. To be frank, I've been unusually thirsty and hungry lately. More so than I should be, I think. It's been going on for a couple of weeks now, and it's bothersome."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Thirsty and hungry. A couple of weeks, you say? All right. And is this significantly different than usual?"
+        },
+        {
+          "speaker": "PATIENT",
+          "text": "Yes, quite. I always have a good appetite, mind you, and I drink a fair amount of water with my work, but this is constant. I find myself reaching for another glass almost immediately after finishing one, and I'm still feeling peckish. It's unsettling, to be honest. I'm never full."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Unsettling. Yes, well, a lot of things can cause that, of course. It could be stress, changes in your diet. Are you under any particular stress at the moment?"
+        },
+        {
+          "speaker": "PATIENT",
+          "text": "Stress. Well, the divorce has been finalized recently. So there's some emotional upheaval, I suppose, though I thought I was handling it alright. Work's been steady enough, thankfully. No changes to my diet. No, same as always, really. Oatmeal for breakfast, sandwich for lunch, something simple for dinner. Nothing fancy."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Right. Divorce finalized very recent?"
+        },
+        {
+          "speaker": "PATIENT",
+          "text": "Just last month, June the 15th, to be precise. It's a relief in some ways, but also a bit lonely if I'm being honest. I'm not one for dwelling, though. I try to keep busy. It's just, this thirst and hunger is new, and it's interfering with my work to a degree. I find myself needing breaks more often."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Alright, well frequent thirst and hunger can be linked to emotional stress, certainly, but we need to rule out anything else. Have you noticed any changes in your well, how often you urinating?"
+        },
+        {
+          "speaker": "PATIENT",
+          "text": "Now that you mention it, yes, I suppose I have. A bit more frequent, perhaps. I've not paid it much mind, to be frank. I just assumed it was the increased fluid intake. Is that unusual? I apologize, I'm not terribly knowledgeable on these matters."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "No, no apology necessary. Increased urination with increased thirst and hunger. That's something we need to investigate a bit further. It could be a sign of a number of things, including diabetes. Now, I'm not saying you have diabetes, mind you. We just need to do a few tests to rule it out. Do you have any family history of diabetes?"
+        },
+        {
+          "speaker": "PATIENT",
+          "text": "Diabetes. My mother's side, yes. My grandmother had it, I believe. She needed injections, as I recall. I wasn't terribly close to her, so I don't know the specifics. Is it serious? I apologize for all the questions, doctor. I just prefer to be prepared."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "It can be serious, yes, if left untreated, but it's also very manageable with proper care. That's why we're doing this now. I'm going to need to do a quick blood test. It checks your blood sugar levels, and I'd like to do a urine sample as well. Just standard procedure. All right?"
+        },
+        {
+          "speaker": "PATIENT",
+          "text": "Yes, of course. Whatever you deem necessary, Doctor. A blood test and a urine sample. Quite all right. Where shall I proceed? I'd like to get this sorted as quickly as possible, if you don't mind. I have a shipment arriving this afternoon."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "All right. The restroom is just through there. There's a collection cup in there and instructions on the counter. Just bring the sample back to me and we'll get the blood test done right here. I'll have you sit up on the exam table. Don't worry. It'll only take a few minutes. And honestly, it's likely nothing. People worry too much these days, but we always best check. All right?"
+        },
+        {
+          "speaker": "PATIENT",
+          "text": "Yes, of course. Checking is wise. Thank you, doctor. I'll be as swift as possible."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Honestly, some people always jumping to conclusions. But better safe than sorry, I suppose."
+        }
+      ]
+    },
+    "soap_note": {
+      "patient": {
+        "name": "Kristen",
+        "age": null,
+        "sex": null
+      },
+      "clinician": {
+        "name": "Dr. Norudin"
+      },
+      "subjective": {
+        "chief_complaint": "Increased thirst and hunger for approximately 2 weeks.",
+        "history_of_present_illness": "Patient reports approximately 2 weeks of constant thirst (polydipsia) and hunger (polyphagia) that the patient describes as more than usual. Patient reaches for another glass of water shortly after finishing one, remains hungry after meals, and feels the patient is never full. Patient reports this is a change from baseline, as the patient normally has a good appetite and drinks a moderate amount of water at work. Patient reports increased urinary frequency when asked, which the patient had attributed to increased fluid intake. The symptoms are interfering with work, with the patient needing breaks more often. Patient reports no recent dietary changes. Recent psychosocial stressor: divorce finalized June 15, approximately one month ago. Patient reports emotional upheaval and loneliness but states the patient is coping.",
+        "symptoms": [
+          {
+            "symptom": "Polydipsia (increased thirst)",
+            "onset": "Approximately 2 weeks ago",
+            "duration": "Approximately 2 weeks, described as constant",
+            "location": null,
+            "severity": null,
+            "modifying_factors": "Patient reports needing another glass of water almost immediately after finishing one."
+          },
+          {
+            "symptom": "Polyphagia (increased hunger)",
+            "onset": "Approximately 2 weeks ago",
+            "duration": "Approximately 2 weeks",
+            "location": null,
+            "severity": null,
+            "modifying_factors": "Patient reports persistent hunger and feeling never full. Diet unchanged."
+          },
+          {
+            "symptom": "Polyuria (increased urinary frequency)",
+            "onset": null,
+            "duration": null,
+            "location": null,
+            "severity": "Mild, per patient (\"a bit more frequent\")",
+            "modifying_factors": "Patient attributed symptom to increased fluid intake; onset not specified."
+          }
+        ],
+        "pertinent_negatives": [],
+        "past_medical_history": [],
+        "current_medications": [],
+        "allergies": [],
+        "social_history": [
+          "Recent divorce, finalized June 15 (approximately one month ago); reports emotional upheaval and loneliness, and states the patient is coping by keeping busy.",
+          "Employed; work described as steady. Symptoms interfering with work, with need for more frequent breaks.",
+          "Drinks a fair amount of water during work.",
+          "Typical diet: oatmeal for breakfast, sandwich for lunch, simple dinner. No recent changes."
+        ],
+        "family_history": [
+          "Maternal grandmother with diabetes, reportedly required injections. Patient has limited knowledge of specifics."
+        ]
+      },
+      "objective": {
+        "vital_signs": {
+          "temperature": null,
+          "blood_pressure": null,
+          "heart_rate": null,
+          "respiratory_rate": null,
+          "oxygen_saturation": null,
+          "weight": null
+        },
+        "physical_exam": [],
+        "diagnostic_results": []
+      },
+      "assessment": {
+        "clinical_summary": "Patient presents with approximately 2 weeks of constant polydipsia, polyphagia, and mild polyuria, reported as a change from baseline and interfering with work. Patient has a maternal family history of diabetes requiring injections. Recent divorce is a possible psychosocial stressor. Physician states the symptoms may be related to a number of causes, including diabetes, and that diabetes has not been diagnosed. Blood glucose testing and urinalysis were initiated to evaluate for diabetes. No vital signs or physical examination were documented in this conversation.",
+        "diagnoses": [
+          {
+            "diagnosis": "Diabetes mellitus (under evaluation; to be ruled out)",
+            "certainty": "differential",
+            "supporting_evidence": "Polydipsia, polyphagia, and increased urinary frequency for approximately 2 weeks; maternal family history of diabetes requiring injections. Physician explicitly stated the patient does not have a confirmed diagnosis and that testing is needed to rule it out."
+          },
+          {
+            "diagnosis": "Emotional stress related to recent divorce (possible contributing factor)",
+            "certainty": "differential",
+            "supporting_evidence": "Divorce finalized approximately one month ago with reported emotional upheaval. Physician stated that frequent thirst and hunger can be linked to emotional stress but that other causes must be ruled out."
+          }
+        ]
+      },
+      "plan": {
+        "medications": [],
+        "tests_and_procedures": [
+          {
+            "name": "Blood glucose test (quick blood test checking blood sugar levels)",
+            "setting": "in_office",
+            "status": "performed",
+            "method": null,
+            "details": "Physician stated the blood test will be done in the clinic during this visit. Patient to sit on the exam table."
+          },
+          {
+            "name": "Urine sample",
+            "setting": null,
+            "status": "ordered",
+            "method": null,
+            "details": "Patient to provide urine sample in the restroom using the provided collection cup and instructions, then return it to the physician. Specific urine test not specified. Analysis location and result timing not stated."
+          }
+        ],
+        "referrals": [],
+        "non_pharmacological": [],
+        "patient_education": [
+          "Physician explained that diabetes can be serious if left untreated but is very manageable with proper care, and that testing is being done now for this reason.",
+          "Physician explained that the planned tests are standard procedure to rule out diabetes."
+        ],
+        "follow_up": null,
+        "return_precautions": []
+      },
+      "documentation_gaps": [
+        "Patient age and sex not documented",
+        "No vital signs recorded (temperature, blood pressure, heart rate, respiratory rate, oxygen saturation, weight)",
+        "No physical examination documented",
+        "Past medical history not discussed",
+        "Current medications and over-the-counter supplements not discussed",
+        "Allergies not asked",
+        "Review of systems incomplete: other diabetes-related symptoms (e.g., weight change, fatigue, blurred vision, slow-healing wounds, genital or urinary infection symptoms) not asked",
+        "Onset and timing of increased urinary frequency not specified",
+        "Urine test type not specified",
+        "Blood glucose test method not specified (e.g., fingerstick vs. venous draw)",
+        "Blood glucose and urinalysis results not yet documented",
+        "Follow-up plan not documented",
+        "Return precautions not documented",
+        "Family history details incomplete (diabetes type, age of onset, other relatives)",
+        "Stress and mood screening not formally documented; patient's coping and any safety screen not documented"
+      ]
+    },
+    "codes": {
+      "initial_candidates": [
+        {
+          "code": "R63.1",
+          "system": "ICD-10-CM",
+          "intended_meaning": "Polydipsia (increased thirst)"
+        },
+        {
+          "code": "R63.2",
+          "system": "ICD-10-CM",
+          "intended_meaning": "Polyphagia (increased hunger)"
+        },
+        {
+          "code": "R35.0",
+          "system": "ICD-10-CM",
+          "intended_meaning": "Increased urinary frequency (polyuria symptom)"
+        },
+        {
+          "code": "R35.8",
+          "system": "ICD-10-CM",
+          "intended_meaning": "Other polyuria (intended as the polyuria code)"
+        },
+        {
+          "code": "Z83.3",
+          "system": "ICD-10-CM",
+          "intended_meaning": "Family history of diabetes mellitus (maternal grandmother)"
+        },
+        {
+          "code": "Z63.5",
+          "system": "ICD-10-CM",
+          "intended_meaning": "Disruption of family by separation and divorce (recent divorce as social factor)"
+        },
+        {
+          "code": "E11.9",
+          "system": "ICD-10-CM",
+          "intended_meaning": "Type 2 diabetes mellitus without complications (initially considered, but diabetes is not confirmed)"
+        },
+        {
+          "code": "99213",
+          "system": "CPT",
+          "intended_meaning": "Established patient office visit, low MDM"
+        },
+        {
+          "code": "99203",
+          "system": "CPT",
+          "intended_meaning": "New patient office visit, low MDM"
+        },
+        {
+          "code": "82962",
+          "system": "CPT",
+          "intended_meaning": "Point-of-care blood glucose by glucose monitoring device (in-office fingerstick)"
+        },
+        {
+          "code": "36416",
+          "system": "CPT",
+          "intended_meaning": "Capillary blood collection for in-office fingerstick glucose"
+        },
+        {
+          "code": "81002",
+          "system": "CPT",
+          "intended_meaning": "Non-automated urine dipstick, without microscopy (in-office urinalysis)"
+        },
+        {
+          "code": "81003",
+          "system": "CPT",
+          "intended_meaning": "Automated urinalysis by dipstick, without microscopy (laboratory urinalysis)"
+        }
+      ],
+      "icd10_codes": [
+        {
+          "code": "R63.1",
+          "description": "Polydipsia",
+          "primary": true,
+          "rationale": "Chief complaint and main symptom: constant excessive thirst for about 2 weeks. Diabetes is not confirmed, so the documented symptom is coded rather than a diagnosis. Polydipsia is the leading symptom for the visit.",
+          "soap_evidence": "Chief complaint: increased thirst for approximately 2 weeks; HPI: constant thirst, reaches for another glass shortly after finishing one.",
+          "verified": true
+        },
+        {
+          "code": "R63.2",
+          "description": "Polyphagia",
+          "primary": false,
+          "rationale": "Persistent increased hunger documented as a separate symptom. No confirmed diagnosis explains it, so it is coded.",
+          "soap_evidence": "HPI: remains hungry after meals, feels never full, diet unchanged; symptom list: polyphagia onset about 2 weeks ago.",
+          "verified": true
+        },
+        {
+          "code": "R35.0",
+          "description": "Frequency of micturition",
+          "primary": false,
+          "rationale": "Documented increased urinary frequency, which the patient called mild. Official description of R35.0 matches the documented symptom. Its more specific neighbors (R35.81 nocturnal polyuria, R35.89 other polyuria) are not documented as selected.",
+          "soap_evidence": "HPI: patient reports increased urinary frequency, 'a bit more frequent'; onset not specified.",
+          "verified": true
+        },
+        {
+          "code": "Z83.3",
+          "description": "Family history of diabetes mellitus",
+          "primary": false,
+          "rationale": "Family history supports the evaluation for diabetes and is a documented family history Z code.",
+          "soap_evidence": "Family history: maternal grandmother with diabetes, reportedly required injections.",
+          "verified": true
+        },
+        {
+          "code": "Z63.5",
+          "description": "Disruption of family by separation and divorce",
+          "primary": false,
+          "rationale": "Recent divorce is a documented social factor that affects the patient's presentation and work functioning. It is coded as a social-factor Z code. The physician's possible stress link is not coded as a diagnosis because it is uncertain.",
+          "soap_evidence": "Social history: divorce finalized June 15, approximately one month ago; reports emotional upheaval and loneliness.",
+          "verified": true
+        }
+      ],
+      "cpt_codes": [
+        {
+          "code": "99213",
+          "description": "Established patient office/outpatient visit, low medical decision making (or 20+ minutes total time)",
+          "status": "performed",
+          "units": 1,
+          "linked_icd10": [
+            "R63.1",
+            "R63.2",
+            "R35.0",
+            "Z83.3",
+            "Z63.5"
+          ],
+          "rationale": "MDM level: Problems: moderate. An undiagnosed new problem with uncertain prognosis (possible diabetes) meets the moderate level. Data: limited. Two unique tests are ordered (glucose and urinalysis), which meets the limited level but not the moderate level of 3 items. Risk: low. No prescription drug management is documented. Only one element is at moderate, so the visit is low (99213). Established status is assumed from cues (the patient reports a change from baseline), with a needs_review item.",
+          "soap_evidence": "HPI: symptoms are a change from baseline; physician initiated blood glucose testing and urinalysis to evaluate for diabetes; no medications prescribed.",
+          "verified": true
+        },
+        {
+          "code": "82962",
+          "description": "Glucose, blood, by glucose monitoring device (glucometer, point-of-care fingerstick)",
+          "status": "performed",
+          "units": 1,
+          "linked_icd10": [
+            "R63.1",
+            "R63.2",
+            "R35.0"
+          ],
+          "rationale": "In-office quick blood glucose test documented as performed in the clinic. Point-of-care glucometer code chosen because the setting is in_office and the test is described as a quick test.",
+          "soap_evidence": "Plan: blood glucose test (quick blood test checking blood sugar levels) performed in the clinic during this visit.",
+          "verified": true
+        },
+        {
+          "code": "36416",
+          "description": "Collection of capillary blood specimen (finger, heel, or ear stick)",
+          "status": "performed",
+          "units": 1,
+          "linked_icd10": [
+            "R63.1",
+            "R63.2",
+            "R35.0"
+          ],
+          "rationale": "Blood is collected in the office for the point-of-care glucose test. The capillary (fingerstick) collection code is added because the method is inferred from the quick in-office test.",
+          "soap_evidence": "Plan: quick blood test done in the clinic; patient to sit on the exam table.",
+          "verified": true
+        },
+        {
+          "code": "81002",
+          "description": "Urinalysis by dipstick or tablet reagent, non-automated, without microscopy (in-office dipstick)",
+          "status": "ordered",
+          "units": 1,
+          "linked_icd10": [
+            "R35.0",
+            "R63.1",
+            "R63.2"
+          ],
+          "rationale": "Urine test ordered for evaluation of polyuria and possible diabetes. The setting is null, so the most likely variant is chosen: an in-office non-automated dipstick, given the in-clinic workflow used for the glucose test. Confirmation is needed.",
+          "soap_evidence": "Plan: urine sample ordered; patient to provide sample in the restroom and return it to the physician; specific urine test not specified.",
+          "verified": true
+        }
+      ],
+      "rejected_codes": [
+        {
+          "code": "R35.8",
+          "system": "ICD-10-CM",
+          "reason": "Non-billable category code. Also, the polyuria documented is increased frequency, which is best matched by R35.0.",
+          "replaced_by": "R35.0"
+        },
+        {
+          "code": "E11.9",
+          "system": "ICD-10-CM",
+          "reason": "Diabetes is only under evaluation (differential, to be ruled out). Outpatient guidelines prohibit coding uncertain diagnoses; code the documented symptoms instead.",
+          "replaced_by": "R63.1, R63.2, R35.0"
+        },
+        {
+          "code": "99203",
+          "system": "CPT",
+          "reason": "New-patient code is not supported. The note gives no evidence of a first visit, and the change-from-baseline history suggests an established patient. Also, the MDM supports low-level, not moderate-level, service only in the established category.",
+          "replaced_by": "99213"
+        },
+        {
+          "code": "81003",
+          "system": "CPT",
+          "reason": "Automated urinalysis is a laboratory variant. The note does not document an external lab, and the urine test is a clinic-based workflow. The in-office non-automated dipstick is more likely.",
+          "replaced_by": "81002"
+        }
+      ],
+      "needs_review": [
+        {
+          "code": "99213",
+          "issue": "Patient age, sex, and whether the patient was seen by this clinician or group in the past 3 years are not documented. Established status (99213) was assumed from the change-from-baseline history. Confirm against the chart; if new, the code would change to 99203 and the MDM would need to be recalculated."
+        },
+        {
+          "code": "82962",
+          "issue": "Blood glucose test method is not specified (fingerstick vs. venous draw). Point-of-care glucometer code was chosen because the test was described as an in-office quick test. Confirm the method. If a venous draw was sent to an external lab, use 82947 with 36415 instead."
+        },
+        {
+          "code": "36416",
+          "issue": "Capillary collection was inferred from the in-office quick test and is not explicitly documented. Confirm the fingerstick method before billing."
+        },
+        {
+          "code": "81002",
+          "issue": "Urine test type and setting are not specified (setting null). Non-automated in-office dipstick was chosen as most likely. Confirm the test type and whether analysis is performed in-office or by an external lab. If external and automated, use 81003."
+        },
+        {
+          "code": "R35.0",
+          "issue": "Onset and timing of increased urinary frequency are not documented. Confirm laterality and specificity are not needed. R35.0 is used for documented increased frequency, not nocturnal or other polyuria."
+        },
+        {
+          "code": "Z63.5",
+          "issue": "Divorce is documented as a social factor. Stress is not coded as a diagnosis because the physician described it only as a possible contributor. A mood or safety screen is not documented; confirm whether any stress-related diagnosis should be added after evaluation."
+        },
+        {
+          "code": null,
+          "issue": "Blood glucose and urinalysis results are not documented. The claim may need updating after results are available. Follow-up plan, return precautions, and the physical exam/vitals are missing. Diabetes-related review of systems is incomplete."
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "lookup_icd10",
+          "arguments": {
+            "code": "R63.1"
+          }
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": {
+            "code": "R63.2"
+          }
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": {
+            "code": "R35.0"
+          }
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": {
+            "code": "R35.8"
+          }
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": {
+            "code": "Z83.3"
+          }
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": {
+            "code": "Z63.5"
+          }
+        },
+        {
+          "tool": "lookup_icd10",
+          "arguments": {
+            "code": "E11.9"
+          }
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": {
+            "code": "99213"
+          }
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": {
+            "code": "99203"
+          }
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": {
+            "code": "82962"
+          }
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": {
+            "code": "36416"
+          }
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": {
+            "code": "81002"
+          }
+        },
+        {
+          "tool": "lookup_cpt",
+          "arguments": {
+            "code": "81003"
+          }
+        }
+      ]
+    },
+    "insurance": {
+      "patient": {
+        "patient_id": "P005",
+        "name": "Sofia Marchetti",
+        "dob": "2001-01-30",
+        "sex": "F",
+        "mrn": "MRN-101779"
+      },
+      "coverage": {
+        "coverage_id": "C005",
+        "payer": "Pinnacle Health Plans",
+        "plan": "Pinnacle Essential PPO",
+        "plan_type": "PPO",
+        "member_id": "PHP655201847",
+        "group_number": "GRP-58210",
+        "relationship_to_subscriber": "child",
+        "subscriber": "Paolo Marchetti",
+        "effective_date": "2021-01-01",
+        "termination_date": null,
+        "network_status": "in_network"
+      },
+      "identity_verification": {
+        "verified": true,
+        "mismatched_fields": []
+      },
+      "eligibility": {
+        "status": "eligible_with_issues",
+        "reasons": [
+          "82962: not covered (Point-of-care testing excluded; send specimen to a network reference lab)",
+          "81002: not covered (Point-of-care testing excluded; send specimen to a network reference lab)"
+        ]
+      },
+      "benefits": {
+        "plan_year_start": "2026-01-01",
+        "in_network": {
+          "deductible": 3500.0,
+          "deductible_met": 600.0,
+          "deductible_remaining": 2900.0,
+          "out_of_pocket_max": 9000.0,
+          "out_of_pocket_met": 600.0,
+          "out_of_pocket_remaining": 8400.0,
+          "coinsurance": 0.3,
+          "copay_primary_care": 40.0,
+          "copay_specialist": 80.0
+        },
+        "out_of_network": {
+          "deductible": 7000.0,
+          "deductible_met": 0.0,
+          "deductible_remaining": 7000.0,
+          "out_of_pocket_max": 18000.0,
+          "out_of_pocket_met": 0.0,
+          "out_of_pocket_remaining": 18000.0,
+          "coinsurance": 0.5
+        }
+      },
+      "services": [
+        {
+          "cpt_code": "99213",
+          "description": "Established patient office/outpatient visit, low medical decision making (or 20+ minutes total time)",
+          "decision": "covered",
+          "covered": true,
+          "prior_auth_required": false,
+          "prior_auth_on_file": null,
+          "prior_auth_number": null,
+          "medical_necessity_met": true,
+          "network_status": "in_network",
+          "charge": 150.0,
+          "allowed_amount": 82.5,
+          "deductible": 0.0,
+          "copay": 40.0,
+          "coinsurance": 0.0,
+          "plan_pays": 42.5,
+          "patient_pays": 40.0,
+          "balance_bill": 0.0,
+          "explanation": "This primary care visit is covered with a flat $40.0 copay, and the deductible does not apply."
+        },
+        {
+          "cpt_code": "82962",
+          "description": "Glucose, blood, by glucose monitoring device (glucometer, point-of-care fingerstick)",
+          "decision": "not_covered",
+          "covered": false,
+          "prior_auth_required": false,
+          "prior_auth_on_file": null,
+          "prior_auth_number": null,
+          "medical_necessity_met": true,
+          "network_status": "in_network",
+          "charge": 18.0,
+          "allowed_amount": null,
+          "deductible": 0.0,
+          "copay": 0.0,
+          "coinsurance": 0.0,
+          "plan_pays": 0.0,
+          "patient_pays": 18.0,
+          "balance_bill": 0.0,
+          "explanation": "The plan excludes point-of-care glucometer testing, so the clinic should send the glucose specimen to a network reference lab; the diagnosis supports medical necessity, but the service itself is not payable here."
+        },
+        {
+          "cpt_code": "36416",
+          "description": "Collection of capillary blood specimen (finger, heel, or ear stick)",
+          "decision": "covered",
+          "covered": true,
+          "prior_auth_required": false,
+          "prior_auth_on_file": null,
+          "prior_auth_number": null,
+          "medical_necessity_met": true,
+          "network_status": "in_network",
+          "charge": 12.0,
+          "allowed_amount": 6.6,
+          "deductible": 6.6,
+          "copay": 0.0,
+          "coinsurance": 0.0,
+          "plan_pays": 0.0,
+          "patient_pays": 6.6,
+          "balance_bill": 0.0,
+          "explanation": "Specimen collection is covered, but the patient's remaining deductible applies, so the patient owes the full allowed amount of $6.6 this visit."
+        },
+        {
+          "cpt_code": "81002",
+          "description": "Urinalysis by dipstick or tablet reagent, non-automated, without microscopy (in-office dipstick)",
+          "decision": "not_covered",
+          "covered": false,
+          "prior_auth_required": false,
+          "prior_auth_on_file": null,
+          "prior_auth_number": null,
+          "medical_necessity_met": true,
+          "network_status": "in_network",
+          "charge": 14.0,
+          "allowed_amount": null,
+          "deductible": 0.0,
+          "copay": 0.0,
+          "coinsurance": 0.0,
+          "plan_pays": 0.0,
+          "patient_pays": 14.0,
+          "balance_bill": 0.0,
+          "explanation": "The plan excludes in-office dipstick urinalysis, so the clinic should send the urine specimen to a network reference lab; the diagnosis supports medical necessity, but the in-office test is not payable here."
+        }
+      ],
+      "totals": {
+        "charge": 194.0,
+        "allowed_amount": 89.1,
+        "deductible": 6.6,
+        "copay": 40.0,
+        "coinsurance": 0.0,
+        "plan_pays": 42.5,
+        "patient_pays": 78.6,
+        "balance_bill": 0.0,
+        "not_covered_charges": 32.0
+      },
+      "secondary_coverage": null,
+      "action_items": [
+        "Collect the $40.0 copay for 99213 at checkout.",
+        "Tell the patient that 82962 and 81002 are not covered for in-office point-of-care testing. Redirect both specimens to a network reference lab, or get the patient's signed agreement to pay before billing them ($18.0 for 82962 and $14.0 for 81002).",
+        "Expect the patient to owe the $6.6 deductible for 36416 on this visit.",
+        "Do not bill the patient for any service that the payer has not adjudicated without a signed financial agreement.",
+        "No secondary coverage is on file, so no secondary claim is needed.",
+        "Submit the claim to Pinnacle Health Plans (member ID PHP655201847) after the reference-lab changes are made."
+      ],
+      "summary": "Sofia Marchetti's Pinnacle Essential PPO coverage is active and in network, and her identity is verified. The office visit (99213) and specimen collection (36416) are covered, but in-office glucose (82962) and urinalysis (81002) are excluded as point-of-care testing and should be sent to a network reference lab. The estimated patient responsibility is $78.6, including the $40.0 copay, the $6.6 deductible, and $32.0 in non-covered charges.",
+      "date_of_service": "2026-11-30",
+      "benefits_after_visit": {
+        "deductible_remaining": 2893.4,
+        "out_of_pocket_remaining": 8353.4
+      },
+      "tool_calls": [
+        {
+          "tool": "get_patient_coverages",
+          "arguments": {
+            "patient_id": "P005"
+          }
+        },
+        {
+          "tool": "verify_member",
+          "arguments": {
+            "member_id": "PHP655201847",
+            "first_name": "Sofia",
+            "last_name": "Marchetti",
+            "dob": "2001-01-30"
+          }
+        },
+        {
+          "tool": "check_eligibility",
+          "arguments": {
+            "coverage_id": "C005",
+            "date_of_service": "2026-11-30"
+          }
+        },
+        {
+          "tool": "check_service_coverage",
+          "arguments": {
+            "coverage_id": "C005",
+            "cpt_code": "99213",
+            "icd10_codes": [
+              "R63.1",
+              "R63.2",
+              "R35.0",
+              "Z83.3",
+              "Z63.5"
+            ],
+            "date_of_service": "2026-11-30"
+          }
+        },
+        {
+          "tool": "check_service_coverage",
+          "arguments": {
+            "coverage_id": "C005",
+            "cpt_code": "82962",
+            "icd10_codes": [
+              "R63.1",
+              "R63.2",
+              "R35.0"
+            ],
+            "date_of_service": "2026-11-30"
+          }
+        },
+        {
+          "tool": "check_service_coverage",
+          "arguments": {
+            "coverage_id": "C005",
+            "cpt_code": "36416",
+            "icd10_codes": [
+              "R63.1",
+              "R63.2",
+              "R35.0"
+            ],
+            "date_of_service": "2026-11-30"
+          }
+        },
+        {
+          "tool": "check_service_coverage",
+          "arguments": {
+            "coverage_id": "C005",
+            "cpt_code": "81002",
+            "icd10_codes": [
+              "R35.0",
+              "R63.1",
+              "R63.2"
+            ],
+            "date_of_service": "2026-11-30"
+          }
+        },
+        {
+          "tool": "estimate_patient_cost",
+          "arguments": {
+            "coverage_id": "C005",
+            "date_of_service": "2026-11-30",
+            "services": [
+              {
+                "cpt_code": "99213",
+                "icd10_codes": [
+                  "R63.1",
+                  "R63.2",
+                  "R35.0",
+                  "Z83.3",
+                  "Z63.5"
+                ]
+              },
+              {
+                "cpt_code": "82962",
+                "icd10_codes": [
+                  "R63.1",
+                  "R63.2",
+                  "R35.0"
+                ]
+              },
+              {
+                "cpt_code": "36416",
+                "icd10_codes": [
+                  "R63.1",
+                  "R63.2",
+                  "R35.0"
+                ]
+              },
+              {
+                "cpt_code": "81002",
+                "icd10_codes": [
+                  "R35.0",
+                  "R63.1",
+                  "R63.2"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "claim": {
+      "claim_id": "CLM-101779-20261130",
+      "decision": "submitted",
+      "review_reasons": [],
+      "box_19_note": null,
+      "scrub_notes": [
+        "Warning on line 1 (99213): it has more than 4 linked diagnoses, so the extra pointer (E, Z63.5) was dropped from the claim; this is routine and does not block submission. The claim also lists Z63.5 among linked codes in the tool output, which conflicts with the dropped-pointer note, so staff may want to confirm the 837 pointers."
+      ],
+      "remittance_explanation": "Pinnacle Health Plans accepted the claim as primary and processed it as in-network with control number CCN1930499588. The 99213 visit was paid $42.50 after a $67.50 contractual adjustment and a $40.00 copay, and the 36416 blood draw was processed with no payment because the $6.60 allowed amount went to the deductible. Expected EFT date is 2026-12-14.",
+      "action_items": [
+        "Collect the patient's combined balance of $78.60 (remittance patient responsibility of $46.60 plus the $32.00 patient bill).",
+        "Obtain a signed patient agreement for the $32.00 patient bill (82962 glucose $18.00 and 81002 urinalysis $14.00), since the plan excludes in-office point-of-care testing, before billing the patient for these services.",
+        "Confirm the urine sample was actually collected and the 81002 dipstick performed; the urine test is marked 'ordered' rather than 'performed', so do not bill the $14.00 until this is verified.",
+        "Post the $42.50 payment and $72.90 contractual adjustment (CO-45) once the EFT arrives; no secondary coverage is on file, so no secondary claim is needed.",
+        "For future visits, send point-of-care glucose and dipstick urinalysis to a network reference lab if the plan requires coverage."
+      ],
+      "summary": "Claim CLM-101779-20261130 passed scrub with one routine warning and was submitted and accepted as primary (CCN1930499588). The plan paid $42.50 on the 99213 visit and denied no lines outright, but the 36416 collection was processed with no payment because it fell to the deductible. The patient owes $78.60 in total, including $32.00 in non-covered point-of-care tests that require a signed agreement, and the urine test still needs confirmation that it was performed.",
+      "status": "ready",
+      "hold_reasons": [],
+      "date_of_service": "2026-11-30",
+      "patient_id": "P005",
+      "coverage_id": "C005",
+      "cms1500": {
+        "carrier": {
+          "payer_id": "PHP",
+          "name": "Pinnacle Health Plans",
+          "address": "PO Box 7700, Atlanta, GA 30357"
+        },
+        "1_insurance_type": "Group Health Plan",
+        "1a_insured_id": "PHP655201847",
+        "2_patient_name": "MARCHETTI, SOFIA",
+        "3_patient_dob": "2001-01-30",
+        "3_patient_sex": "F",
+        "4_insured_name": "MARCHETTI, PAOLO",
+        "5_patient_address": {
+          "street": "9 Willow Way",
+          "city": "Sherman",
+          "state": "IL",
+          "zip": "62684",
+          "phone": "217-555-0105"
+        },
+        "6_patient_relationship": "child",
+        "7_insured_address": {
+          "street": "9 Willow Way",
+          "city": "Sherman",
+          "state": "IL",
+          "zip": "62684",
+          "phone": "217-555-0105"
+        },
+        "8_reserved": null,
+        "9_other_insured_name": null,
+        "9a_other_insured_policy": null,
+        "9d_other_insurance_plan": null,
+        "10a_employment_related": false,
+        "10b_auto_accident": false,
+        "10b_state": null,
+        "10c_other_accident": false,
+        "10d_claim_codes": null,
+        "11_insured_group_number": "GRP-58210",
+        "11a_insured_dob": "1965-04-11",
+        "11a_insured_sex": "M",
+        "11b_other_claim_id": null,
+        "11c_insurance_plan_name": "Pinnacle Essential PPO",
+        "11d_another_health_plan": false,
+        "12_patient_signature": "SIGNATURE ON FILE",
+        "12_date": "2026-11-30",
+        "13_insured_signature": "SIGNATURE ON FILE",
+        "14_date_of_current_illness": null,
+        "14_qualifier": null,
+        "15_other_date": null,
+        "16_unable_to_work": null,
+        "17_referring_provider": null,
+        "17b_referring_npi": null,
+        "18_hospitalization_dates": null,
+        "19_additional_claim_info": null,
+        "20_outside_lab": false,
+        "20_outside_lab_charges": null,
+        "21_icd_indicator": "0",
+        "21_diagnoses": [
+          {
+            "letter": "A",
+            "code": "R63.1",
+            "description": "Polydipsia"
+          },
+          {
+            "letter": "B",
+            "code": "R63.2",
+            "description": "Polyphagia"
+          },
+          {
+            "letter": "C",
+            "code": "R35.0",
+            "description": "Frequency of micturition"
+          },
+          {
+            "letter": "D",
+            "code": "Z83.3",
+            "description": "Family history of diabetes mellitus"
+          },
+          {
+            "letter": "E",
+            "code": "Z63.5",
+            "description": "Disruption of family by separation and divorce"
+          }
+        ],
+        "22_resubmission_code": null,
+        "22_original_ref_no": null,
+        "23_prior_authorization_number": null,
+        "24_service_lines": [
+          {
+            "24a_date_from": "2026-11-30",
+            "24a_date_to": "2026-11-30",
+            "24b_place_of_service": "11",
+            "24c_emg": null,
+            "24d_cpt_code": "99213",
+            "24d_modifiers": [],
+            "24e_diagnosis_pointer": "ABCD",
+            "24f_charges": 150.0,
+            "24g_units": 1,
+            "24h_epsdt": null,
+            "24j_rendering_npi": "1093847568",
+            "description": "Established patient office/outpatient visit, low medical decision making (or 20+ minutes total time)",
+            "linked_icd10": [
+              "R63.1",
+              "R63.2",
+              "R35.0",
+              "Z83.3",
+              "Z63.5"
+            ],
+            "unlinked_icd10": [],
+            "pointers_dropped": [
+              "E"
+            ],
+            "coding_status": "performed"
+          },
+          {
+            "24a_date_from": "2026-11-30",
+            "24a_date_to": "2026-11-30",
+            "24b_place_of_service": "11",
+            "24c_emg": null,
+            "24d_cpt_code": "36416",
+            "24d_modifiers": [],
+            "24e_diagnosis_pointer": "ABC",
+            "24f_charges": 12.0,
+            "24g_units": 1,
+            "24h_epsdt": null,
+            "24j_rendering_npi": "1093847568",
+            "description": "Collection of capillary blood specimen (finger, heel, or ear stick)",
+            "linked_icd10": [
+              "R63.1",
+              "R63.2",
+              "R35.0"
+            ],
+            "unlinked_icd10": [],
+            "pointers_dropped": [],
+            "coding_status": "performed"
+          }
+        ],
+        "25_federal_tax_id": "84-3920175",
+        "25_tax_id_type": "EIN",
+        "26_patient_account_no": "MRN-101779",
+        "27_accept_assignment": true,
+        "28_total_charge": 162.0,
+        "29_amount_paid": 0.0,
+        "30_reserved": null,
+        "31_physician_signature": "Morgan Ellis, MD",
+        "31_date": "2026-11-30",
+        "32_service_facility": {
+          "name": "Riverside Family Medicine",
+          "address": "410 Riverside Ave, Suite 200, Springfield, IL 62701",
+          "npi": "1720394851"
+        },
+        "33_billing_provider": {
+          "name": "Riverside Family Medicine",
+          "address": "410 Riverside Ave, Suite 200, Springfield, IL 62701",
+          "phone": "217-555-0150",
+          "npi": "1720394851"
+        }
+      },
+      "patient_bill": {
+        "lines": [
+          {
+            "cpt_code": "82962",
+            "description": "Glucose, blood, by glucose monitoring device (glucometer, point-of-care fingerstick)",
+            "amount": 18.0,
+            "reason": "Point-of-care testing excluded; send specimen to a network reference lab"
+          },
+          {
+            "cpt_code": "81002",
+            "description": "Urinalysis by dipstick or tablet reagent, non-automated, without microscopy (in-office dipstick)",
+            "amount": 14.0,
+            "reason": "Point-of-care testing excluded; send specimen to a network reference lab"
+          }
+        ],
+        "total": 32.0,
+        "requires_signed_agreement": true
+      },
+      "write_offs": [],
+      "scrub": {
+        "claim_id": "CLM-101779-20261130",
+        "passed": true,
+        "error_count": 0,
+        "warning_count": 1,
+        "findings": [
+          {
+            "severity": "warning",
+            "box": "24 line 1",
+            "message": "99213 has more than 4 linked diagnoses; extra pointers dropped"
+          }
+        ]
+      },
+      "submission": {
+        "accepted": true,
+        "claim_id": "CLM-101779-20261130",
+        "control_number": "CCN1930499588",
+        "clearinghouse": "MockClear Clearinghouse",
+        "payer": "Pinnacle Health Plans",
+        "received_date": "2026-11-30",
+        "box_19_note": null
+      },
+      "remittance": {
+        "found": true,
+        "control_number": "CCN1930499588",
+        "claim_id": "CLM-101779-20261130",
+        "payer": "Pinnacle Health Plans",
+        "claim_status": "paid",
+        "processed_as": "primary",
+        "network_status": "in_network",
+        "lines": [
+          {
+            "cpt_code": "99213",
+            "status": "paid",
+            "charge": 150.0,
+            "allowed_amount": 82.5,
+            "paid": 42.5,
+            "patient_responsibility": 40.0,
+            "adjustments": [
+              {
+                "group": "CO",
+                "code": "45",
+                "reason": "Charge exceeds the allowed amount",
+                "amount": 67.5
+              },
+              {
+                "group": "PR",
+                "code": "3",
+                "reason": "Copay",
+                "amount": 40.0
+              }
+            ]
+          },
+          {
+            "cpt_code": "36416",
+            "status": "processed_no_payment",
+            "charge": 12.0,
+            "allowed_amount": 6.6,
+            "paid": 0.0,
+            "patient_responsibility": 6.6,
+            "adjustments": [
+              {
+                "group": "CO",
+                "code": "45",
+                "reason": "Charge exceeds the allowed amount",
+                "amount": 5.4
+              },
+              {
+                "group": "PR",
+                "code": "1",
+                "reason": "Deductible",
+                "amount": 6.6
+              }
+            ]
+          }
+        ],
+        "totals": {
+          "charge": 162.0,
+          "allowed_amount": 89.1,
+          "paid": 42.5,
+          "patient_responsibility": 46.6,
+          "contractual_adjustment": 72.9
+        },
+        "payment": {
+          "method": "EFT",
+          "trace_number": "EFT1930499588",
+          "expected_date": "2026-12-14"
+        },
+        "clinic_totals": {
+          "patient_bill": 32.0,
+          "write_offs": 0,
+          "patient_owes_total": 78.6
+        }
+      },
+      "clinic_totals": {
+        "patient_bill": 32.0,
+        "write_offs": 0,
+        "patient_owes_total": 78.6
+      },
+      "tool_calls": [
+        {
+          "tool": "get_claim",
+          "arguments": {
+            "claim_id": "CLM-101779-20261130"
+          }
+        },
+        {
+          "tool": "scrub_claim",
+          "arguments": {
+            "claim_id": "CLM-101779-20261130"
+          }
+        },
+        {
+          "tool": "submit_claim",
+          "arguments": {
+            "claim_id": "CLM-101779-20261130"
+          }
+        },
+        {
+          "tool": "get_remittance",
+          "arguments": {
+            "control_number": "CCN1930499588"
+          }
+        },
+        {
+          "tool": "get_claim",
+          "arguments": {
+            "claim_id": "CLM-101779-20261130"
+          }
+        }
+      ]
+    },
+    "decisions": [
+      {
+        "point": "triage",
+        "options": [
+          "continue",
+          "stop"
+        ],
+        "choice": "continue",
+        "reason": "The recording is a clinical conversation between a physician and a patient about symptoms, history, and a diabetes workup, and the transcript is intelligible at about 642 words over 240 seconds. It is usable for documentation and billing.",
+        "decided_by": "orchestrator",
+        "at": "2026-11-30T04:05:55+00:00"
+      },
+      {
+        "point": "label_review",
+        "options": [
+          "continue",
+          "relabel"
+        ],
+        "choice": "continue",
+        "reason": "Every turn's content matches its speaker label: the doctor asks questions and gives instructions, and the patient describes symptoms, history, and logistics. No turn clearly belongs to the other speaker.",
+        "decided_by": "orchestrator",
+        "at": "2026-11-30T04:06:08+00:00"
+      },
+      {
+        "point": "code_review",
+        "options": [
+          "continue",
+          "pause"
+        ],
+        "choice": "pause",
+        "reason": "Several flags could change billed codes or the visit level: 99213 would become 99203 if the patient is new, and the glucose and urinalysis codes (82962/36416/81002) depend on unconfirmed collection and testing methods. A person needs to confirm these before the insurance check and claim.",
+        "decided_by": "orchestrator",
+        "at": "2026-11-30T04:07:19+00:00"
+      },
+      {
+        "point": "code_review_answer",
+        "options": [
+          "approve",
+          "stop"
+        ],
+        "choice": "approve",
+        "reason": "Staff approved the codes. Note: Reviewed the flags; codes approved for billing.",
+        "decided_by": "person",
+        "at": "2026-11-30T04:07:19+00:00"
+      },
+      {
+        "point": "coverage_route",
+        "options": [
+          "claim",
+          "self_pay"
+        ],
+        "choice": "claim",
+        "reason": "Coverage is active; building the insurance claim.",
+        "decided_by": "rule",
+        "at": "2026-11-30T04:07:37+00:00"
+      },
+      {
+        "point": "claim_review",
+        "options": [
+          "ask_person",
+          "done"
+        ],
+        "choice": "done",
+        "reason": "Claim result: submitted.",
+        "decided_by": "rule",
+        "at": "2026-11-30T04:08:00+00:00"
+      }
+    ],
+    "label_feedback": null,
+    "pause": null,
+    "resume": null,
+    "relabel_count": 0,
+    "tests_confirmed": false,
+    "summary": "The visit was a physician-patient conversation about roughly two weeks of increased thirst and hunger, with a diabetes workup. The pipeline continued past triage and speaker-label review, then paused at code review because the visit level (99213 versus 99203 if the patient is new) and the glucose and urinalysis codes depended on unconfirmed details. Staff approved the codes, and the claim was submitted and paid despite an eligible-with-issues insurance status."
+  }
+}

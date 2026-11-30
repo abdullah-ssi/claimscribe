@@ -1,0 +1,9 @@
+groq>=1.7.0
+openai>=3.60.0
+python-dotenv>=1.2.4
+httpx>=0.29.0
+fpdf2>=2.9.0
+langgraph>=1.2.24
+fastapi>=0.165.0
+python-multipart>=0.0.34
+uvicorn>=0.55.0
